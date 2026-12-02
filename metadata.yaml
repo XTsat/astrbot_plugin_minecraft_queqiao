@@ -13,7 +13,8 @@ tags:
   - 群服互通
   - AI聊天
   - 跨平台
-platform:
+category: game
+support_platforms:
   - aiocqhttp
   - wechatpadpro
   - telegram
