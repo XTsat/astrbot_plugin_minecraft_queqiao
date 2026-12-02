@@ -2536,6 +2536,13 @@ body {
   text-overflow: ellipsis;
 }
 
+/* 图床测试结果里的链接：沙箱 iframe 无 allow-popups，只能让用户手动复制 */
+.ib-url {
+  color: var(--accent, #4a90d9);
+  word-break: break-all;
+  user-select: text;
+}
+
 .ib-test-row-status.row-ok {
   color: var(--mc-green, #4caf50);
 }

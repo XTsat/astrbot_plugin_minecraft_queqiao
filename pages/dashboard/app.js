@@ -2268,8 +2268,9 @@ class DashboardApp {
         : (level === 'ok' ? '✅ 可用' : (level === 'warn' ? '⚠ 产物受限' : '❌ 不可用'));
       const elapsed = (typeof r.elapsed_ms === 'number' && r.elapsed_ms >= 0)
         ? `${(r.elapsed_ms / 1000).toFixed(2)}s` : '—';
-      const link = r.url
-        ? `<a href="${escapeHtml(r.url)}" target="_blank" rel="noopener">${escapeHtml(r.url)}</a>` : '';
+      // 沙箱 iframe 没有 allow-popups，target="_blank" 点了不会有反应；
+      // 改成可选中文本，用户直接复制链接。
+      const link = r.url ? `<span class="ib-url">${escapeHtml(r.url)}</span>` : '';
       const reason = r.reason ? escapeHtml(r.reason) : '';
       const detail = level === 'fail'
         ? (reason || '无详细原因')
@@ -2339,7 +2340,7 @@ class DashboardApp {
       ? data.level
       : (data && data.ok ? 'ok' : 'fail');
     const url = data && data.url
-      ? `<a href="${escapeHtml(data.url)}" target="_blank" rel="noopener">${escapeHtml(data.url)}</a>` : '';
+      ? `<span class="ib-url">${escapeHtml(data.url)}</span>` : '';
     box.className = `ib-item-test-result ${level}`;
     if (level === 'ok') {
       box.innerHTML = `✅ 可用${url ? `：${url}` : ''}${rows}`;
