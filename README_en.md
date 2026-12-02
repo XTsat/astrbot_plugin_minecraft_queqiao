@@ -79,23 +79,25 @@ Set these two first; the rest can stay at their defaults:
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| Target sessions | list | empty | **Required.** Session UMO list for MC messages; defines the MC ↔ chat binding — when empty the group receives nothing |
-| Server name | string | `Server` | **Required.** Unique identifier, must match QueQiao's `server_name`; must differ across servers |
+| Target sessions (`target_sessions`) | list | empty | **Required.** Session UMO list for MC messages; defines the MC ↔ chat binding — when empty the group receives nothing |
+| Server name (`server.server_name`) | string | `Server` | **Required.** Unique identifier, must match QueQiao's `server_name`; must differ across servers |
 
 <details>
-<summary>Other connection options (9 items)</summary>
+<summary>Other connection options (11 items)</summary>
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| Server display name | string | empty | Display name (may be Chinese, e.g. `生存服`), display only; falls back to `display_name_default` when blank |
-| Default display name | string | `MC` | Display-name default: what `{display_name}` and status output show when `display_name` is blank |
-| Transport mode | string | `forward` | `forward`: plugin dials QueQiao; `reverse`: plugin listens for QueQiao |
-| QueQiao WebSocket URL | string | `ws://127.0.0.1:8080/minecraft/ws` | Forward-mode URL, matches QueQiao `websocket_server` |
-| Reverse listen address | string | `0.0.0.0` | Reverse-mode listen address |
-| Reverse listen port | int | `8080` | Reverse-mode listen port |
-| Reverse listen path | string | `/minecraft/ws` | Reverse-mode listen path |
-| Auth token | string | empty | Matches QueQiao `access_token`; empty disables auth |
-| Client origin tag | string | `astrbot` | Sent as `x-client-origin`; leave unchanged unless needed |
+| Server display name (`server.display_name`) | string | empty | Display name (may be Chinese, e.g. `生存服`), display only; falls back to `display_name_default` when blank |
+| Default display name (`server.display_name_default`) | string | `MC` | Display-name default: what `{display_name}` and status output show when `display_name` is blank |
+| Transport mode (`server.ws_mode`) | string | `forward` | `forward`: plugin dials QueQiao; `reverse`: plugin listens for QueQiao |
+| QueQiao WebSocket URL (`server.ws_url`) | string | `ws://127.0.0.1:8080/minecraft/ws` | Forward-mode URL, matches QueQiao `websocket_server` |
+| Reverse listen address (`server.reverse_host`) | string | `0.0.0.0` | Reverse-mode listen address |
+| Reverse listen port (`server.reverse_port`) | int | `8080` | Reverse-mode listen port |
+| Reverse listen path (`server.reverse_path`) | string | `/minecraft/ws` | Reverse-mode listen path |
+| Auth token (`server.access_token`) | string | empty | Matches QueQiao `access_token`; empty disables auth |
+| Client origin tag (`server.client_origin`) | string | `astrbot` | Sent as `x-client-origin`; leave unchanged unless needed |
+| Enable this server (`enabled`) | bool | `true` | When off the server is not connected and nothing is relayed; config is kept |
+| Terminal log days (`terminal_days`) | int | `2` | How many days of log shards the dashboard terminal loads by default (`0`–`30`) |
 
 </details>
 
@@ -106,26 +108,26 @@ Set these two first; the rest can stay at their defaults:
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| Relay all in-game chat | bool | `true` | Relay all in-game chat to target sessions; when off, only chat matching `forward_chat_prefix` is relayed (an empty prefix still relays everything), image forwarding ignores the text prefix |
-| Game → group trigger prefix | string | empty | Game → group trigger prefix: only chat starting with it is relayed to the group (prefix removed); empty relays everything |
-| Chat message format | string | `[{display_name}]{player}: {message}` | Chat format; supports `{player}` `{message}` `{display_name}` |
-| Forward join/leave | bool | `false` | Forward join/quit messages (server display name appended, so the source is clear when several servers share a group) |
-| Forward deaths | bool | `false` | Forward death messages (unsupported on Vanilla/Velocity) |
-| Forward achievements | bool | `false` | Forward achievement messages (unsupported on Vanilla/Velocity) |
-| Local translation | bool | `false` | Translate death / achievement text to Chinese using the plugin's bundled data — no server-side translation needed |
-| Group → MC trigger prefix | string | empty | Group messages starting with it are relayed into the game; empty relays all |
-| Forward the bot's own messages | bool | `false` | Relay the bot's own messages without stripping wake prefixes: wake messages use their original text (including the `@bot` OneBot omits), and bot self-messages in groups are relayed too. Images reuse `forward_image_to_mc`; `[图片]` is used when no reachable image URL exists, faces are recorded as `[表情:id]` |
-| External → MC message format | string | `[{platform}]{sender}: {message}` | Format used when relaying into the game; supports `{platform}` `{sender}` `{message}` `{display_name}` `{server_name}` |
-| Platform name mapping | list | `["aiocqhttp=QQ"]` | Platform name mapping: `raw=display`, e.g. `aiocqhttp=QQ` |
-| Relayed message colour | string | `white` | Message color; MC color name or `#RRGGBB` |
-| Delivery acknowledgement | string | `emoji` | Acknowledgement after a successful relay: `text` replies ✅ / `emoji` reacts to the original message / `none` silent |
-| Reaction emoji ID | int | `124` | QQ emoji ID; `124` = 👌 (other common ones: `76` 👍, `66` ❤️, `63` 🌹) |
-| Forward images into the game | bool | `false` | Relay group images and enabled bot reply/self-message images into the game (requires ChatImage on the client to render; otherwise the CICode text is shown) |
-| In-game image label | string | `图片` | In-game display name for the image |
-| Forward in-game images out | bool | `false` | In-game images (CICode / links) downloaded and sent back as images |
-| In-game image mode | string | `chatimage` | Game image mode: `chatimage` only understands ChatImage codes and links; `e33chat` additionally understands E33Chat image tags and server media |
-| E33Chat media cache dir | string | empty | E33Chat server image cache directory; only needed in `e33chat` mode when relaying server-media images, and AstrBot must be able to read the path directly |
-| E33Chat image max edge | int | `320` | Max edge length (px) for group images sent into the game in E33Chat mode; larger images are scaled down |
+| Relay all in-game chat (`forward.forward_chat_to_astrbot`) | bool | `true` | Relay all in-game chat to target sessions; when off, only chat matching `forward_chat_prefix` is relayed (an empty prefix still relays everything), image forwarding ignores the text prefix |
+| Game → group trigger prefix (`prefix.game_to_group`) | string | empty | Game → group trigger prefix: only chat starting with it is relayed to the group (prefix removed); empty relays everything |
+| Chat message format (`format.forward_chat_format`) | string | `[{display_name}]{player}: {message}` | Chat format; supports `{player}` `{message}` `{display_name}` |
+| Forward join/leave (`forward.forward_join_leave_to_astrbot`) | bool | `false` | Forward join/quit messages (server display name appended, so the source is clear when several servers share a group) |
+| Forward deaths (`forward.forward_death_to_astrbot`) | bool | `false` | Forward death messages (unsupported on Vanilla/Velocity) |
+| Forward achievements (`forward.forward_achievement_to_astrbot`) | bool | `false` | Forward achievement messages (unsupported on Vanilla/Velocity) |
+| Local translation (`forward.enable_local_translation`) | bool | `false` | Translate death / achievement text to Chinese using the plugin's bundled data — no server-side translation needed |
+| Group → MC trigger prefix (`prefix.group_to_game`) | string | empty | Group messages starting with it are relayed into the game; empty relays all |
+| Forward the bot's own messages (`forward.forward_bot_self_messages`) | bool | `false` | Relay the bot's own messages without stripping wake prefixes: wake messages use their original text (including the `@bot` OneBot omits), and bot self-messages in groups are relayed too. Images reuse `forward_image_to_mc`; `[图片]` is used when no reachable image URL exists, faces are recorded as `[表情:id]` |
+| External → MC message format (`format.broadcast_format`) | string | `[{platform}]{sender}: {message}` | Format used when relaying into the game; supports `{platform}` `{sender}` `{message}` `{display_name}` `{server_name}` |
+| Platform name mapping (`format.platform_names`) | list | `["aiocqhttp=QQ"]` | Platform name mapping: `raw=display`, e.g. `aiocqhttp=QQ` |
+| Relayed message colour (`format.broadcast_color`) | string | `white` | Message color; MC color name or `#RRGGBB` |
+| Delivery acknowledgement (`format.mark_option`) | string | `emoji` | Acknowledgement after a successful relay: `text` replies ✅ / `emoji` reacts to the original message / `none` silent |
+| Reaction emoji ID (`format.mark_emoji_id`) | int | `124` | QQ emoji ID; `124` = 👌 (other common ones: `76` 👍, `66` ❤️, `63` 🌹) |
+| Forward images into the game (`image.forward_image_to_mc`) | bool | `false` | Relay group images and enabled bot reply/self-message images into the game (requires ChatImage on the client to render; otherwise the CICode text is shown) |
+| In-game image label (`image.chatimage_name`) | string | `图片` | In-game display name for the image |
+| Forward in-game images out (`image.forward_image_from_mc`) | bool | `false` | In-game images (CICode / links) downloaded and sent back as images |
+| In-game image mode (`image.mc_image_mode`) | string | `chatimage` | Game image mode: `chatimage` only understands ChatImage codes and links; `e33chat` additionally understands E33Chat image tags and server media |
+| E33Chat media cache dir (`image.e33chat_media_dir`) | string | empty | E33Chat server image cache directory; only needed in `e33chat` mode when relaying server-media images, and AstrBot must be able to read the path directly |
+| E33Chat image max edge (`image.e33chat_image_max_edge`) | int | `320` | Max edge length (px) for group images sent into the game in E33Chat mode; larger images are scaled down |
 
 > Get a session's UMO with **AstrBot's built-in `/sid` command**: send `/sid` in the target group/DM, and the `UMO` field in the reply is the value to fill in (e.g. `aiocqhttp:GroupMessage:123456789`). This list drives three things at once: which sessions receive MC messages, which sessions' messages are relayed into MC, and which server the `mc` commands issued in that session belong to.
 
@@ -140,12 +142,12 @@ Set these two first; the rest can stay at their defaults:
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| Notify on connect | bool | `false` | Send a “server started” notice to the target sessions once the server connects; only sent when the server really started, so a brief connection hiccup no longer raises a false alarm (see below) |
-| Connect notice format | string | `[{display_name}] 🟢 服务器已启动` | Multiline notice template; supports the `{display_name}` and `{server_name}` placeholders; empty uses the default template |
-| Notify on connect failure | bool | `false` | Send a “connection failed” notice to the target sessions when the first connection attempt fails or an established connection drops; the outage must last longer than the quiet period below, only the first failure of an outage is sent, and the next outage notifies again after a successful reconnect |
-| Connect-failure notice format | string | `[{display_name}] 🔴 服务器连接失败` | Multiline failure notice template; supports the `{display_name}` and `{server_name}` placeholders; empty uses the default template |
-| Disconnect quiet period (s) | int | `60` | Disconnect quiet period in seconds (`0`–`3600`): the failure notice is sent only when the outage outlasts it, and a reconnect within it stays silent; `0` notifies immediately |
-| Server status probe address | string | empty | Server status probe address (e.g. `127.0.0.1:25565`; the port defaults to `25565`): while the bridge is down the plugin uses it to tell whether the server really stopped; empty falls back to outage length (a “server started” notice needs an outage longer than 30 seconds) |
+| Notify on connect (`notify.on_connect`) | bool | `false` | Send a “server started” notice to the target sessions once the server connects; only sent when the server really started, so a brief connection hiccup no longer raises a false alarm (see below) |
+| Connect notice format (`notify.on_connect_format`) | string | `[{display_name}] 🟢 服务器已启动` | Multiline notice template; supports the `{display_name}` and `{server_name}` placeholders; empty uses the default template |
+| Notify on connect failure (`notify.on_connect_fail`) | bool | `false` | Send a “connection failed” notice to the target sessions when the first connection attempt fails or an established connection drops; the outage must last longer than the quiet period below, only the first failure of an outage is sent, and the next outage notifies again after a successful reconnect |
+| Connect-failure notice format (`notify.on_connect_fail_format`) | string | `[{display_name}] 🔴 服务器连接失败` | Multiline failure notice template; supports the `{display_name}` and `{server_name}` placeholders; empty uses the default template |
+| Disconnect quiet period (s) (`notify.fail_delay`) | int | `60` | Disconnect quiet period in seconds (`0`–`3600`): the failure notice is sent only when the outage outlasts it, and a reconnect within it stays silent; `0` notifies immediately |
+| Server status probe address (`notify.slp_address`) | string | empty | Server status probe address (e.g. `127.0.0.1:25565`; the port defaults to `25565`): while the bridge is down the plugin uses it to tell whether the server really stopped; empty falls back to outage length (a “server started” notice needs an outage longer than 30 seconds) |
 
 </details>
 
@@ -175,10 +177,10 @@ When you would rather not have the group pinged by game activity overnight, give
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| Enable quiet hours | bool | `false` | Enable the quiet window; off by default |
-| Quiet hours start | string | `23:00` | Start time (AstrBot local time, `HH:MM`); equal start and end means “not configured” |
-| Quiet hours end | string | `08:00` | End time (AstrBot local time, `HH:MM`); an end earlier than the start wraps past midnight |
-| Muted event types | list | death/achievement/connect/failure notices | Which types are muted (checkbox multi-select): `chat` game chat, `join_leave` player join/quit, `death` death messages, `achievement` achievements, `connect` connection notices, `connect_fail` failure notices |
+| Enable quiet hours (`quiet_hours.enabled`) | bool | `false` | Enable the quiet window; off by default |
+| Quiet hours start (`quiet_hours.start`) | string | `23:00` | Start time (AstrBot local time, `HH:MM`); equal start and end means “not configured” |
+| Quiet hours end (`quiet_hours.end`) | string | `08:00` | End time (AstrBot local time, `HH:MM`); an end earlier than the start wraps past midnight |
+| Muted event types (`quiet_hours.items`) | list | death/achievement/connect/failure notices | Which types are muted (checkbox multi-select): `chat` game chat, `join_leave` player join/quit, `death` death messages, `achievement` achievements, `connect` connection notices, `connect_fail` failure notices |
 
 </details>
 
@@ -230,18 +232,26 @@ Some protocol clients deliver images only as base64 / local files with no extern
 
 Automatically upload images without a public URL to an image bed to get a publicly reachable link, then broadcast it into the game.
 
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| Enable image re-upload (`image_upload.enabled`) | bool | `false` | Master switch; when off no image bed entry is loaded |
+| Image upload timeout (`image_upload.timeout`) | int | `30` | Per-image upload timeout in seconds; on timeout the next entry is tried |
+| Image bed entries (`image_upload.services`) | list | empty | Entries tried in order; “New” offers the built-in HTTP service, a custom bed, or a pre-configured template |
+
 In the dashboard's “🖼️ 图床” panel: turn the master switch on and adjust the upload timeout at the top; when creating an entry you can pick the **built-in HTTP service**, the **“Custom”** template (any upload endpoint), or a pre-configured template (endpoint and response mode pre-filled, just supply a token where needed); “🧪 Test upload” verifies the configuration right away. No image bed entry is loaded by default.
 
 | Entry field | Type | Default | Description |
 |-------------|------|---------|-------------|
-| Enable | bool | `true` | Enable this image bed entry |
-| Display name (optional) | string | empty | Display name (logs/labels only) |
-| Upload endpoint URL | string | empty | **Full upload endpoint URL (not the site homepage)** |
-| Auth token (optional) | string | empty | API token (sent as `Authorization: Bearer <token>` header plus a `token` form field; imgbb is the exception and receives it as the `key` form field); leave empty for token-free beds |
-| Response parsing | string | `text` | Response parsing: `text` = the response body is the link; `json` = the `url` field (falling back to the first `http(s)://` field) |
-| Upload file field | string | `file` | Multipart file field name (`image` for img402 / imgbb, `smfile` for S.EE) |
-| Custom request headers | string | empty | Custom request headers: one `Name: Value` per line (or a JSON object) |
-| Extra form fields | string | empty | Extra plain form fields: one `Name: Value` per line (or a JSON object) |
+| Enable (`services[].enabled`) | bool | `true` | Enable this image bed entry |
+| Display name (optional) (`services[].name`) | string | empty | Display name (logs/labels only) |
+| Upload endpoint URL (`services[].upload_url`) | string | empty | **Full upload endpoint URL (not the site homepage)** |
+| Auth token (optional) (`services[].token`) | string | empty | API token (sent as `Authorization: Bearer <token>` header plus a `token` form field; imgbb is the exception and receives it as the `key` form field); leave empty for token-free beds |
+| Response parsing (`services[].response`) | string | `text` | Response parsing: `text` = the response body is the link; `json` = the `url` field (falling back to the first `http(s)://` field) |
+| Upload file field (`services[].file_field`) | string | `file` | Multipart file field name (`image` for img402 / imgbb, `smfile` for S.EE) |
+| Custom request headers (`services[].headers`) | string | empty | Custom request headers: one `Name: Value` per line (or a JSON object) |
+| Extra form fields (`services[].form`) | string | empty | Extra plain form fields: one `Name: Value` per line (or a JSON object) |
+
+> Entry fields live on each item of `image_upload.services[]`; template entries (`imglink`, `imgbb`, …) pre-fill the endpoint and response mode on top of them.
 
 Pre-configured templates:
 
@@ -300,17 +310,17 @@ Example: `display_name` = `生存服`, format `[{display_name}] <{player}> {mess
 ### AI chat
 
 <details>
-<summary>AI chat (11 items)</summary>
+<summary>AI chat (7 items)</summary>
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| Enable in-game AI | bool | `true` | Master switch for in-game AI chat |
-| Game → AI trigger prefix | string | `#` | Game → AI trigger prefix: in-game chat like `#hello` goes to the AI, replied privately; empty triggers on everything (all in-game chat goes to the AI) |
-| AI context scope | string | `server` | Where the AI keeps its context: `server` one per server (independent) / `group` shared with the target group (so `/new` in that group resets the in-game chat too) / `player` one per player (no cross-talk on a shared server) |
-| AI context turns | int | `20` | How many turns to remember (one question + one answer is a turn); `0` = unlimited. Larger is more coherent but costs more tokens per request |
-| New-conversation word | string | `new` | New-conversation word: an in-game message that, after the AI prefix, equals this word exactly starts a new conversation (same as `/new`); empty = disabled |
-| Clear-history word | string | `reset` | Clear-history word: an in-game message that, after the AI prefix, equals this word exactly clears the current history (same as `/reset`); empty = disabled |
-| AI persona | string | empty | AI persona: pick one of the existing AstrBot personas and the in-game AI uses its prompt; empty = follow the session's persona settings |
+| Relay directions (`prefix.enabled_directions`) | list | all three checked | One checkbox row switching all three directions on/off: group → game, game → group, game → AI. Unchecking one silences that whole path, prefixes are not consulted |
+| Game → AI trigger prefix (`prefix.game_to_ai`) | string | `#` | Game → AI trigger prefix: in-game chat like `#hello` goes to the AI, replied privately; empty triggers on everything (all in-game chat goes to the AI) |
+| AI context scope (`ai.session_mode`) | string | `server` | Where the AI keeps its context: `server` one per server (independent) / `group` shared with the target group (so `/new` in that group resets the in-game chat too) / `player` one per player (no cross-talk on a shared server) |
+| AI context turns (`ai.history_turns`) | int | `20` | How many turns to remember (one question + one answer is a turn); `0` = unlimited. Larger is more coherent but costs more tokens per request |
+| New-conversation word (`ai.new_command`) | string | `new` | New-conversation word: an in-game message that, after the AI prefix, equals this word exactly starts a new conversation (same as `/new`); empty = disabled |
+| Clear-history word (`ai.reset_command`) | string | `reset` | Clear-history word: an in-game message that, after the AI prefix, equals this word exactly clears the current history (same as `/reset`); empty = disabled |
+| AI persona (`ai.persona_id`) | string | empty | AI persona: pick one of the existing AstrBot personas and the in-game AI uses its prompt; empty = follow the session's persona settings |
 
 > **In-game AI now remembers context.** `ai_session_mode` decides which session the history lives on. `server` (the default) keeps every server separate and unaffected by `/new` in a group; `group` shares one history with the target group, so sending `/new` there also starts a fresh in-game conversation; `player` keeps one history per player so people on the same server do not bleed into each other. The default reset words are `#new` (start a new conversation) and `#reset` (clear the current history), matching AstrBot's own commands; Both words are configured independently and can be anything (e.g. `newchat`); they only appear in the plugin config page, not in the dashboard drawer.
 
@@ -341,15 +351,15 @@ Each direction has one switch and one prefix: **the switch is the master gate, t
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| Enable | bool | `true` | Enable remote command execution |
-| Command list mode | string | `white` | `white`: only listed; `black`: all but listed; `none`: unrestricted |
-| Allowed commands | list | `["say","list","weather","time"]` | Command names without the leading `/` |
-| Enable account binding | bool | `true` | Enable account ↔ game ID binding |
-| Custom command mappings | list | empty | Custom command mappings, see above |
-| Enable direct RCON fallback | bool | `false` | Connect to RCON directly when QueQiao's RCON is unavailable |
-| RCON host | string | `localhost` | RCON host |
-| RCON port | int | `25575` | RCON port |
-| RCON password | string | empty | RCON password |
+| Enable (`cmd.enabled`) | bool | `true` | Enable remote command execution |
+| Command list mode (`cmd.cmd_white_black_list`) | string | `white` | `white`: only listed; `black`: all but listed; `none`: unrestricted |
+| Allowed commands (`cmd.cmd_list`) | list | `["say","list","weather","time"]` | Command names without the leading `/` |
+| Enable account binding (`cmd.bind_enable`) | bool | `true` | Enable account ↔ game ID binding |
+| Custom command mappings (`cmd.custom_cmd_list`) | list | empty | Custom command mappings, see above |
+| Enable direct RCON fallback (`cmd.rcon_enabled`) | bool | `false` | Connect to RCON directly when QueQiao's RCON is unavailable |
+| RCON host (`cmd.rcon_host`) | string | `localhost` | RCON host |
+| RCON port (`cmd.rcon_port`) | int | `25575` | RCON port |
+| RCON password (`cmd.rcon_password`) | string | empty | RCON password |
 
 > ⚠️ The old `rcon_fallback` config is deprecated — fill in the four fields above instead.
 
@@ -357,15 +367,10 @@ Each direction has one switch and one prefix: **the switch is the master gate, t
 
 ### Plugin options
 
-<details>
-<summary>Plugin options (2 items)</summary>
-
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| Enable | bool | `true` | Enable the plugin |
-| Render server info as image | bool | `true` | Render server info as an image, falling back to text |
-
-</details>
+| Enable (`enabled`) | bool | `true` | Enable the plugin |
+| Render server info as image (`text2image`) | bool | `true` | Render server info as an image, falling back to text |
 
 ### Reconnect
 
@@ -374,10 +379,10 @@ Each direction has one switch and one prefix: **the switch is the master gate, t
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| Reconnect interval (s) | int | `5` | Reconnect delay in seconds, growing with each failed attempt, capped at 60s |
-| Max reconnect attempts | int | `0` | Max reconnect attempts; `0` means unlimited |
-| Low-frequency retry threshold | int | `30` | Once consecutive failures **exceed** this count, retries switch to a fixed `low_frequency_interval`; `0` disables low-frequency mode |
-| Low-frequency retry interval | int | `300` | Low-frequency retry delay (s), default 5 minutes |
+| Reconnect interval (s) (`reconnect.reconnect_interval`) | int | `5` | Reconnect delay in seconds, growing with each failed attempt, capped at 60s |
+| Max reconnect attempts (`reconnect.max_reconnect`) | int | `0` | Max reconnect attempts; `0` means unlimited |
+| Low-frequency retry threshold (`reconnect.low_frequency_threshold`) | int | `30` | Once consecutive failures **exceed** this count, retries switch to a fixed `low_frequency_interval`; `0` disables low-frequency mode |
+| Low-frequency retry interval (`reconnect.low_frequency_interval`) | int | `300` | Low-frequency retry delay (s), default 5 minutes |
 
 </details>
 

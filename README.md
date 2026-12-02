@@ -80,23 +80,25 @@
 
 | 配置项 | 类型 | 默认值 | 说明 |
 |--------|------|--------|------|
-| 目标会话 | list | 空 | **必填**。MC 消息转发的会话 UMO 列表，决定 MC 与群的绑定关系，不填则群里收不到消息 |
-| 服务器名称 | string | `Server` | **必填**。唯一标识，必须与鹊桥 `config.yml` 的 `server_name` 一致；多台服务器时互不相同 |
+| 目标会话（`target_sessions`） | list | 空 | **必填**。MC 消息转发的会话 UMO 列表，决定 MC 与群的绑定关系，不填则群里收不到消息 |
+| 服务器名称（`server.server_name`） | string | `Server` | **必填**。唯一标识，必须与鹊桥 `config.yml` 的 `server_name` 一致；多台服务器时互不相同 |
 
 <details>
-<summary>服务器连接信息其余项（9 项）</summary>
+<summary>服务器连接信息其余项（11 项）</summary>
 
 | 配置项 | 类型 | 默认值 | 说明 |
 |--------|------|--------|------|
-| 服务器显示名称 | string | 空 | 服务器显示名称（可中文，如 `生存服`），仅影响展示；留空用「显示名称默认值」 |
-| 显示名称默认值 | string | `MC` | `display_name` 留空时 `{display_name}` 与状态查询显示的内容 |
-| 连接方式 | string | `forward` | `forward` 插件连鹊桥；`reverse` 插件开服务端等鹊桥连入 |
-| 鹊桥 WebSocket 地址 | string | `ws://127.0.0.1:8080/minecraft/ws` | 正向连接地址，对应鹊桥 `websocket_server` |
-| 反向监听地址 | string | `0.0.0.0` | 仅反向连接使用；`0.0.0.0` = 监听所有网卡 |
-| 反向监听端口 | int | `8080` | 仅反向连接使用，需与鹊桥 `url_list` 对应 |
-| 反向监听路径 | string | `/minecraft/ws` | 仅反向连接使用，需与鹊桥一致 |
-| 认证 Token | string | 空 | 对应鹊桥 `access_token`，留空则免鉴权 |
-| 对接来源标识 | string | `astrbot` | 作为 `x-client-origin` 发送，非必要勿改 |
+| 服务器显示名称（`server.display_name`） | string | 空 | 服务器显示名称（可中文，如 `生存服`），仅影响展示；留空用「显示名称默认值」 |
+| 显示名称默认值（`server.display_name_default`） | string | `MC` | `display_name` 留空时 `{display_name}` 与状态查询显示的内容 |
+| 连接方式（`server.ws_mode`） | string | `forward` | `forward` 插件连鹊桥；`reverse` 插件开服务端等鹊桥连入 |
+| 鹊桥 WebSocket 地址（`server.ws_url`） | string | `ws://127.0.0.1:8080/minecraft/ws` | 正向连接地址，对应鹊桥 `websocket_server` |
+| 反向监听地址（`server.reverse_host`） | string | `0.0.0.0` | 仅反向连接使用；`0.0.0.0` = 监听所有网卡 |
+| 反向监听端口（`server.reverse_port`） | int | `8080` | 仅反向连接使用，需与鹊桥 `url_list` 对应 |
+| 反向监听路径（`server.reverse_path`） | string | `/minecraft/ws` | 仅反向连接使用，需与鹊桥一致 |
+| 认证 Token（`server.access_token`） | string | 空 | 对应鹊桥 `access_token`，留空则免鉴权 |
+| 对接来源标识（`server.client_origin`） | string | `astrbot` | 作为 `x-client-origin` 发送，非必要勿改 |
+| 启用此服务器（`enabled`） | bool | `true` | 关闭后该服务器不连接、不转发，配置保留 |
+| 互通终端加载天数（`terminal_days`） | int | `2` | 仪表盘互通终端默认加载最近几天的日志分片（`0`–`30`） |
 
 </details>
 
@@ -107,26 +109,26 @@
 
 | 配置项 | 类型 | 默认值 | 说明 |
 |--------|------|--------|------|
-| 全量转发游戏聊天到指定会话 | bool | `true` | 全量转发游戏聊天到指定会话；关闭后只有命中「游戏内 → 群转发前缀」的聊天才转发（前缀留空则仍全部转发），图片转发不受前缀限制 |
-| 游戏内 → 群转发前缀 | string | 空 | 游戏→群触发前缀：游戏聊天以此开头才转发到群，转发时去掉前缀；留空 = 全部转发 |
-| 聊天消息格式 | string | `[{display_name}]{player}: {message}` | 聊天消息格式，支持 `{player}` `{message}` `{display_name}` |
-| 转发玩家进出消息 | bool | `false` | 转发玩家进出消息（自动附带服务器显示名称，多服同群可区分来源） |
-| 转发玩家死亡消息 | bool | `false` | 转发玩家死亡消息（原版/Velocity 不支持） |
-| 转发玩家成就消息 | bool | `false` | 转发玩家成就消息（原版/Velocity 不支持） |
-| 本地翻译 | bool | `false` | 死亡 / 成就消息自动转中文，插件自带翻译数据，无需服务端开翻译 |
-| 群 → MC 转发前缀 | string | 空 | 群消息以此开头才转发到游戏；留空 = 全部转发 |
-| 转发机器人自己的消息，不剥离唤醒词 | bool | `false` | 唤醒消息按原文转发（含被 OneBot 省略的 `@机器人`），并转发机器人自身的群消息；图片复用「转发图片到游戏内」，无可用图片 URL 时降级为 `[图片]`，表情记为 `[表情:id]` |
-| 外部消息转发到MC的格式 | string | `[{platform}]{sender}: {message}` | 转发到游戏内的格式，支持 `{platform}` `{sender}` `{message}` `{display_name}` `{server_name}` |
-| 平台名称映射 | list | `["aiocqhttp=QQ"]` | `原始平台名=显示名`，如 `aiocqhttp=QQ` |
-| 转发消息颜色 | string | `white` | 转发消息颜色，支持 MC 颜色名或 `#RRGGBB` |
-| 转发提醒方式 | string | `emoji` | 转发成功提醒：`text` 回复 ✅ / `emoji` 贴表情 / `none` 不提醒 |
-| 回执表情 ID | int | `124` | QQ 表情 ID，默认 `124` = 👌（其它常用：`76` 👍、`66` ❤️、`63` 🌹） |
-| 转发图片到游戏内 | bool | `false` | 群消息和已开启转发的 Bot 回复/自身群消息图片转发进游戏（需玩家安装 ChatImage 模组才渲染，否则显示 CICode 文本） |
-| 游戏内图片显示名称 | string | `图片` | 图片在游戏聊天栏的显示名称 |
-| 转发游戏内图片到外部会话 | bool | `false` | 游戏内图片（CICode / 链接）自动下载后作为图片发回群 |
-| 游戏图片模式 | string | `chatimage` | `chatimage` 只认 ChatImage 的图片代码与链接；`e33chat` 额外识别 E33Chat 的图片标记与服务端媒体 |
-| E33Chat 服务端图片缓存目录 | string | 空 | E33Chat 服务端图片缓存目录；仅 `e33chat` 模式且需要收发服务端媒体图片时填写，AstrBot 必须能直接读到该路径 |
-| E33Chat 群图最大边长 | int | `320` | E33Chat 模式发往游戏的群图最大边长（像素），超过则等比缩小 |
+| 全量转发游戏聊天到指定会话（`forward.forward_chat_to_astrbot`） | bool | `true` | 全量转发游戏聊天到指定会话；关闭后只有命中「游戏内 → 群转发前缀」的聊天才转发（前缀留空则仍全部转发），图片转发不受前缀限制 |
+| 游戏内 → 群转发前缀（`prefix.game_to_group`） | string | 空 | 游戏→群触发前缀：游戏聊天以此开头才转发到群，转发时去掉前缀；留空 = 全部转发 |
+| 聊天消息格式（`format.forward_chat_format`） | string | `[{display_name}]{player}: {message}` | 聊天消息格式，支持 `{player}` `{message}` `{display_name}` |
+| 转发玩家进出消息（`forward.forward_join_leave_to_astrbot`） | bool | `false` | 转发玩家进出消息（自动附带服务器显示名称，多服同群可区分来源） |
+| 转发玩家死亡消息（`forward.forward_death_to_astrbot`） | bool | `false` | 转发玩家死亡消息（原版/Velocity 不支持） |
+| 转发玩家成就消息（`forward.forward_achievement_to_astrbot`） | bool | `false` | 转发玩家成就消息（原版/Velocity 不支持） |
+| 本地翻译（`forward.enable_local_translation`） | bool | `false` | 死亡 / 成就消息自动转中文，插件自带翻译数据，无需服务端开翻译 |
+| 群 → MC 转发前缀（`prefix.group_to_game`） | string | 空 | 群消息以此开头才转发到游戏；留空 = 全部转发 |
+| 转发机器人自己的消息，不剥离唤醒词（`forward.forward_bot_self_messages`） | bool | `false` | 唤醒消息按原文转发（含被 OneBot 省略的 `@机器人`），并转发机器人自身的群消息；图片复用「转发图片到游戏内」，无可用图片 URL 时降级为 `[图片]`，表情记为 `[表情:id]` |
+| 外部消息转发到MC的格式（`format.broadcast_format`） | string | `[{platform}]{sender}: {message}` | 转发到游戏内的格式，支持 `{platform}` `{sender}` `{message}` `{display_name}` `{server_name}` |
+| 平台名称映射（`format.platform_names`） | list | `["aiocqhttp=QQ"]` | `原始平台名=显示名`，如 `aiocqhttp=QQ` |
+| 转发消息颜色（`format.broadcast_color`） | string | `white` | 转发消息颜色，支持 MC 颜色名或 `#RRGGBB` |
+| 转发提醒方式（`format.mark_option`） | string | `emoji` | 转发成功提醒：`text` 回复 ✅ / `emoji` 贴表情 / `none` 不提醒 |
+| 回执表情 ID（`format.mark_emoji_id`） | int | `124` | QQ 表情 ID，默认 `124` = 👌（其它常用：`76` 👍、`66` ❤️、`63` 🌹） |
+| 转发图片到游戏内（`image.forward_image_to_mc`） | bool | `false` | 群消息和已开启转发的 Bot 回复/自身群消息图片转发进游戏（需玩家安装 ChatImage 模组才渲染，否则显示 CICode 文本） |
+| 游戏内图片显示名称（`image.chatimage_name`） | string | `图片` | 图片在游戏聊天栏的显示名称 |
+| 转发游戏内图片到外部会话（`image.forward_image_from_mc`） | bool | `false` | 游戏内图片（CICode / 链接）自动下载后作为图片发回群 |
+| 游戏图片模式（`image.mc_image_mode`） | string | `chatimage` | `chatimage` 只认 ChatImage 的图片代码与链接；`e33chat` 额外识别 E33Chat 的图片标记与服务端媒体 |
+| E33Chat 服务端图片缓存目录（`image.e33chat_media_dir`） | string | 空 | E33Chat 服务端图片缓存目录；仅 `e33chat` 模式且需要收发服务端媒体图片时填写，AstrBot 必须能直接读到该路径 |
+| E33Chat 群图最大边长（`image.e33chat_image_max_edge`） | int | `320` | E33Chat 模式发往游戏的群图最大边长（像素），超过则等比缩小 |
 
 > 目标会话可用 AstrBot 自带的 `/sid` 指令获取：在目标群聊/私聊发送 `/sid`，回复中的 `UMO` 就是要填的值（如 `aiocqhttp:GroupMessage:123456789`）。该列表同时决定：MC 消息转发到哪些会话、哪些会话的消息转发进 MC、以及该会话的 `mc` 指令归属哪台服务器。
 
@@ -143,12 +145,12 @@
 
 | 配置项 | 类型 | 默认值 | 说明 |
 |--------|------|--------|------|
-| 连通通知 | bool | `false` | 服务器连通后向目标会话发送「服务器已启动」通知；只在服务器真的启动过时发送，连接抖动不会误报（见下方说明） |
-| 连通通知格式 | string | `[{display_name}] 🟢 服务器已启动` | 通知文案，支持多行输入与 `{display_name}` `{server_name}` 占位符；留空用默认文案 |
-| 连接失败通知 | bool | `false` | 初次连不上、已连接后断线时向目标会话发送「服务器连接失败」通知；断线需持续超过「断连静默期」仍未恢复才发送，同一轮故障只发第一条，重新连上后下一轮故障重新通知 |
-| 连接失败通知格式 | string | `[{display_name}] 🔴 服务器连接失败` | 失败通知文案，支持多行输入与 `{display_name}` `{server_name}` 占位符；留空用默认文案 |
-| 断连静默期（秒） | int | `60` | 断连静默期（秒，0 到 3600）：断线超过该时长仍未恢复才发失败通知，期间连回则完全不通知；`0` = 立即通知 |
-| 服务器状态探测地址 | string | 空 | 服务器状态探测地址（如 `127.0.0.1:25565`，可省略端口，默认 `25565`）：断线期间插件用它判断服务器是否真的停了；留空则按断线时长判断（超过 30 秒才发启动通知） |
+| 连通通知（`notify.on_connect`） | bool | `false` | 服务器连通后向目标会话发送「服务器已启动」通知；只在服务器真的启动过时发送，连接抖动不会误报（见下方说明） |
+| 连通通知格式（`notify.on_connect_format`） | string | `[{display_name}] 🟢 服务器已启动` | 通知文案，支持多行输入与 `{display_name}` `{server_name}` 占位符；留空用默认文案 |
+| 连接失败通知（`notify.on_connect_fail`） | bool | `false` | 初次连不上、已连接后断线时向目标会话发送「服务器连接失败」通知；断线需持续超过「断连静默期」仍未恢复才发送，同一轮故障只发第一条，重新连上后下一轮故障重新通知 |
+| 连接失败通知格式（`notify.on_connect_fail_format`） | string | `[{display_name}] 🔴 服务器连接失败` | 失败通知文案，支持多行输入与 `{display_name}` `{server_name}` 占位符；留空用默认文案 |
+| 断连静默期（秒）（`notify.fail_delay`） | int | `60` | 断连静默期（秒，0 到 3600）：断线超过该时长仍未恢复才发失败通知，期间连回则完全不通知；`0` = 立即通知 |
+| 服务器状态探测地址（`notify.slp_address`） | string | 空 | 服务器状态探测地址（如 `127.0.0.1:25565`，可省略端口，默认 `25565`）：断线期间插件用它判断服务器是否真的停了；留空则按断线时长判断（超过 30 秒才发启动通知） |
 
 </details>
 
@@ -178,10 +180,10 @@
 
 | 配置项 | 类型 | 默认值 | 说明 |
 |--------|------|--------|------|
-| 启用免打扰 | bool | `false` | 启用免打扰时段；默认关闭 |
-| 免打扰开始时间 | string | `23:00` | 开始时间（AstrBot 本地时间 `HH:MM`）；与结束时间相同视为未配置 |
-| 免打扰结束时间 | string | `08:00` | 结束时间（AstrBot 本地时间 `HH:MM`）；早于开始时间表示跨零点 |
-| 静音的事件类型 | list | 死亡/成就/连通/失败通知 | 时段内静音哪些类型（多选框）：`chat` 游戏聊天、`join_leave` 玩家进出、`death` 死亡消息、`achievement` 成就消息、`connect` 连通通知、`connect_fail` 连接失败通知 |
+| 启用免打扰（`quiet_hours.enabled`） | bool | `false` | 启用免打扰时段；默认关闭 |
+| 免打扰开始时间（`quiet_hours.start`） | string | `23:00` | 开始时间（AstrBot 本地时间 `HH:MM`）；与结束时间相同视为未配置 |
+| 免打扰结束时间（`quiet_hours.end`） | string | `08:00` | 结束时间（AstrBot 本地时间 `HH:MM`）；早于开始时间表示跨零点 |
+| 静音的事件类型（`quiet_hours.items`） | list | 死亡/成就/连通/失败通知 | 时段内静音哪些类型（多选框）：`chat` 游戏聊天、`join_leave` 玩家进出、`death` 死亡消息、`achievement` 成就消息、`connect` 连通通知、`connect_fail` 连接失败通知 |
 
 </details>
 
@@ -224,18 +226,26 @@ E33Chat 是另一套聊天模组（[NereaFantasia/E33Chat](https://github.com/Ne
 
 把无公开 URL 的图片自动上传到图床换取公网链接，再广播进游戏。
 
+| 配置项 | 类型 | 默认值 | 说明 |
+|--------|------|--------|------|
+| 启用图片转存服务（`image_upload.enabled`） | bool | `false` | 图片转存总开关；关闭后不加载任何图床条目 |
+| 图床上传超时（`image_upload.timeout`） | int | `30` | 单张图片上传超时（秒），超时按该图床失败继续尝试下一个 |
+| 图片转存服务列表（`image_upload.services`） | list | 空 | 图床条目列表，按顺序逐个尝试；面板「新建」可选内置 HTTP 服务、自定义图床或预配置模板 |
+
 在仪表盘「🖼️ 图床」面板里：顶部打开总开关、按需调整上传超时；「新建」条目时可选「内置图片HTTP服务」「自定义图床」（自由填写任意上传接口）或预配置模板（接口与响应方式已填好，按需补 token）；「🧪 测试上传」可直接验证配置是否生效。默认不加载任何图床条目。
 
 | 条目字段 | 类型 | 默认值 | 说明 |
 |----------|------|--------|------|
-| 启用此图床 | bool | `true` | 启用此图床条目 |
-| 显示名称（可空） | string | 空 | 显示名称（仅日志/辨识用） |
-| 上传接口地址（完整 URL） | string | 空 | 图床的**上传接口地址（完整 URL，非网站首页）** |
-| 鉴权 Token（可空） | string | 空 | API Token（默认作为 `Authorization: Bearer` 请求头并附带表单字段 `token`；imgbb 例外，以表单字段 `key` 提交）；免 token 留空 |
-| 响应解析方式 | string | `text` | 响应解析：`text` = 响应正文即链接；`json` = 取 `url` 字段（无则取第一个 `http(s)://` 字段） |
-| 上传文件字段名 | string | `file` | multipart 文件字段名（img402 / imgbb 为 `image`，S.EE 为 `smfile`） |
-| 自定义请求头（可空） | string | 空 | 自定义请求头：一行一个 `名字: 值`（或 JSON 对象） |
-| 额外表单字段（可空） | string | 空 | 额外普通表单字段：一行一个 `名字: 值`（或 JSON 对象） |
+| 启用此图床（`services[].enabled`） | bool | `true` | 启用此图床条目 |
+| 显示名称（可空）（`services[].name`） | string | 空 | 显示名称（仅日志/辨识用） |
+| 上传接口地址（完整 URL）（`services[].upload_url`） | string | 空 | 图床的**上传接口地址（完整 URL，非网站首页）** |
+| 鉴权 Token（可空）（`services[].token`） | string | 空 | API Token（默认作为 `Authorization: Bearer` 请求头并附带表单字段 `token`；imgbb 例外，以表单字段 `key` 提交）；免 token 留空 |
+| 响应解析方式（`services[].response`） | string | `text` | 响应解析：`text` = 响应正文即链接；`json` = 取 `url` 字段（无则取第一个 `http(s)://` 字段） |
+| 上传文件字段名（`services[].file_field`） | string | `file` | multipart 文件字段名（img402 / imgbb 为 `image`，S.EE 为 `smfile`） |
+| 自定义请求头（可空）（`services[].headers`） | string | 空 | 自定义请求头：一行一个 `名字: 值`（或 JSON 对象） |
+| 额外表单字段（可空）（`services[].form`） | string | 空 | 额外普通表单字段：一行一个 `名字: 值`（或 JSON 对象） |
+
+> 条目字段都在 `image_upload.services[]` 的每一个条目里；模板条目（`imglink` / `imgbb` 等）在此基础上预填了接口与响应方式。
 
 预配置模板：
 
@@ -294,17 +304,17 @@ E33Chat 是另一套聊天模组（[NereaFantasia/E33Chat](https://github.com/Ne
 ### AI 聊天配置
 
 <details>
-<summary>AI 聊天配置（11 项）</summary>
+<summary>AI 聊天配置（7 项）</summary>
 
 | 配置项 | 类型 | 默认值 | 说明 |
 |--------|------|--------|------|
-| 启用游戏内 AI | bool | `true` | 启用游戏内 AI 对话（总开关） |
-| 游戏内 → AI 触发前缀 | string | `#` | 游戏→AI 触发前缀：游戏内以 `#你好` 发言即触发 AI，回复私聊给玩家；留空 = 全部触发（所有游戏聊天都交给 AI） |
-| AI 上下文归属 | string | `server` | `server` 每台服务器一份（各服独立）/ `group` 与目标群共用（群内 `/new` 也能重置）/ `player` 每个玩家一份（多人互不干扰） |
-| AI 上下文保留轮数 | int | `20` | AI 上下文保留轮数（一问一答为一轮），`0` = 不限制；调大更连贯，但每次请求的 token 更多 |
-| 新建对话指令 | string | `new` | 命中 AI 前缀后**整句**等于这个词即开新对话（语义同 AstrBot 的 `/new`）；留空 = 关闭这个入口 |
-| 清空对话指令 | string | `reset` | 命中 AI 前缀后**整句**等于这个词即清空当前对话历史（语义同 `/reset`）；留空 = 关闭这个入口 |
-| AI 对话人格 | string | 空 | 从 AstrBot 已有人格中选择，游戏内 AI 使用该人格的提示词；留空 = 跟随该会话的人格设置 |
+| 转发渠道（`prefix.enabled_directions`） | list | 三个方向全勾选 | 一行多选框统一启停三个方向：群 → 游戏、游戏 → 群、游戏 → AI；取消勾选即整条链路静音，不再看前缀 |
+| 游戏内 → AI 触发前缀（`prefix.game_to_ai`） | string | `#` | 游戏→AI 触发前缀：游戏内以 `#你好` 发言即触发 AI，回复私聊给玩家；留空 = 全部触发（所有游戏聊天都交给 AI） |
+| AI 上下文归属（`ai.session_mode`） | string | `server` | `server` 每台服务器一份（各服独立）/ `group` 与目标群共用（群内 `/new` 也能重置）/ `player` 每个玩家一份（多人互不干扰） |
+| AI 上下文保留轮数（`ai.history_turns`） | int | `20` | AI 上下文保留轮数（一问一答为一轮），`0` = 不限制；调大更连贯，但每次请求的 token 更多 |
+| 新建对话指令（`ai.new_command`） | string | `new` | 命中 AI 前缀后**整句**等于这个词即开新对话（语义同 AstrBot 的 `/new`）；留空 = 关闭这个入口 |
+| 清空对话指令（`ai.reset_command`） | string | `reset` | 命中 AI 前缀后**整句**等于这个词即清空当前对话历史（语义同 `/reset`）；留空 = 关闭这个入口 |
+| AI 对话人格（`ai.persona_id`） | string | 空 | 从 AstrBot 已有人格中选择，游戏内 AI 使用该人格的提示词；留空 = 跟随该会话的人格设置 |
 
 > **游戏内 AI 现在会记住上下文**：`ai_session_mode` 决定上下文记在哪个会话上。选 `server`（默认）时各服互不干扰、也不受群里 `/new` 影响；选 `group` 时与目标群共用同一份上下文，在群里发 `/new` 就等于给游戏内也开了新对话；选 `player` 时每个玩家一份，多人同服不会串台。重置口令默认是 `#new`（新建对话）与 `#reset`（清空当前对话历史），与 AstrBot 自带指令语义一致，这两个词各自独立配置、可填任意词（如 `新对话`），只在「配置管理」的 AI 分组里出现，面板「功能设置」不提供。
 
@@ -335,15 +345,15 @@ E33Chat 是另一套聊天模组（[NereaFantasia/E33Chat](https://github.com/Ne
 
 | 配置项 | 类型 | 默认值 | 说明 |
 |--------|------|--------|------|
-| 启用远程执行指令 | bool | `true` | 启用远程指令执行 |
-| 指令名单类型 | string | `white` | `white` 仅允许名单内；`black` 禁止名单内；`none` 不限制 |
-| 指令名单 | list | `["say","list","weather","time"]` | 指令名单（填指令名，不带 `/`） |
-| 启用绑定功能 | bool | `true` | 启用账号与游戏 ID 绑定 |
-| 自定义指令映射 | list | 空 | 自定义指令映射，语法见上文 |
-| 启用直连 RCON 兜底 | bool | `false` | 鹊桥未开 RCON 时，改由插件直连 RCON |
-| RCON 地址 | string | `localhost` | 服务器 `server.properties` 里 `rcon.host` 的值 |
-| RCON 端口 | int | `25575` | 服务器 `server.properties` 里 `rcon.port` 的值 |
-| RCON 密码 | string | 空 | 服务器 `server.properties` 里 `rcon.password` 的值 |
+| 启用远程执行指令（`cmd.enabled`） | bool | `true` | 启用远程指令执行 |
+| 指令名单类型（`cmd.cmd_white_black_list`） | string | `white` | `white` 仅允许名单内；`black` 禁止名单内；`none` 不限制 |
+| 指令名单（`cmd.cmd_list`） | list | `["say","list","weather","time"]` | 指令名单（填指令名，不带 `/`） |
+| 启用绑定功能（`cmd.bind_enable`） | bool | `true` | 启用账号与游戏 ID 绑定 |
+| 自定义指令映射（`cmd.custom_cmd_list`） | list | 空 | 自定义指令映射，语法见上文 |
+| 启用直连 RCON 兜底（`cmd.rcon_enabled`） | bool | `false` | 鹊桥未开 RCON 时，改由插件直连 RCON |
+| RCON 地址（`cmd.rcon_host`） | string | `localhost` | 服务器 `server.properties` 里 `rcon.host` 的值 |
+| RCON 端口（`cmd.rcon_port`） | int | `25575` | 服务器 `server.properties` 里 `rcon.port` 的值 |
+| RCON 密码（`cmd.rcon_password`） | string | 空 | 服务器 `server.properties` 里 `rcon.password` 的值 |
 
 > ⚠️ 旧版的 `rcon_fallback` 配置已废弃，请直接填写上方四个字段。
 
@@ -351,15 +361,10 @@ E33Chat 是另一套聊天模组（[NereaFantasia/E33Chat](https://github.com/Ne
 
 ### 插件配置
 
-<details>
-<summary>插件配置（2 项）</summary>
-
 | 配置项 | 类型 | 默认值 | 说明 |
 |--------|------|--------|------|
-| 启用插件 | bool | `true` | 关闭后所有功能停用，仅保留配置 |
-| 将服务器信息渲染为图片输出 | bool | `true` | 服务器信息渲染为图片，失败自动回退文本 |
-
-</details>
+| 启用插件（`enabled`） | bool | `true` | 关闭后所有功能停用，仅保留配置 |
+| 将服务器信息渲染为图片输出（`text2image`） | bool | `true` | 服务器信息渲染为图片，失败自动回退文本 |
 
 ### 重连配置
 
@@ -368,10 +373,10 @@ E33Chat 是另一套聊天模组（[NereaFantasia/E33Chat](https://github.com/Ne
 
 | 配置项 | 类型 | 默认值 | 说明 |
 |--------|------|--------|------|
-| 重连间隔（秒） | int | `5` | 重连间隔（秒），随失败次数递增，上限 60 秒 |
-| 最大重连次数 | int | `0` | 最大重连次数，`0` 表示无限重连 |
-| 进入低频重试的失败次数 | int | `30` | 连续失败**超过**该次数后进入低频重试（间隔固定为 `low_frequency_interval`）；`0` 关闭低频 |
-| 低频重试间隔（秒） | int | `300` | 低频重试间隔（秒），默认 5 分钟 |
+| 重连间隔（秒）（`reconnect.reconnect_interval`） | int | `5` | 重连间隔（秒），随失败次数递增，上限 60 秒 |
+| 最大重连次数（`reconnect.max_reconnect`） | int | `0` | 最大重连次数，`0` 表示无限重连 |
+| 进入低频重试的失败次数（`reconnect.low_frequency_threshold`） | int | `30` | 连续失败**超过**该次数后进入低频重试（间隔固定为 `low_frequency_interval`）；`0` 关闭低频 |
+| 低频重试间隔（秒）（`reconnect.low_frequency_interval`） | int | `300` | 低频重试间隔（秒），默认 5 分钟 |
 
 </details>
 
