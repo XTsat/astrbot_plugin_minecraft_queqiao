@@ -176,7 +176,7 @@ async def mc_ping(
         try:
             await asyncio.wait_for(writer.wait_closed(), 1.0)
         except (OSError, asyncio.TimeoutError):
-            pass
+            pass  # 关闭失败 / 超时不影响已经拿到的 RTT 结果
 
     rtt_ms = round((time.monotonic() - started) * 1000, 1)
     try:

@@ -695,7 +695,7 @@ class MonitorStore:
                     try:
                         path.unlink(missing_ok=True)
                     except OSError:
-                        pass
+                        pass  # 采样分片删不掉只影响磁盘占用，不该打断清理循环
 
 
 class MonitorCollector:

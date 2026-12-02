@@ -202,7 +202,7 @@ def _store_e33chat_media_sync(
             try:
                 temporary_path.unlink(missing_ok=True)
             except OSError:
-                pass
+                pass  # 临时文件残留只是磁盘垃圾，不覆盖本次转发的真实错误
 
 
 async def store_e33chat_media(

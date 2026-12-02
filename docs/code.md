@@ -75,8 +75,8 @@ class MinecraftQueQiaoPlugin(Star):
 
 - Python 3.12+ 现代联合类型写法（`dict | None`、`list[dict]`、`tuple[str, str]`）
 - 函数签名**必须完整类型注解**（参数 + 返回类型）；用 `yield` 返回结果的命令/事件处理方法标注为 `AsyncGenerator[MessageEventResult, None]`
-- 禁止 `Any` 作为类型注解（除非调用方签名强制要求）
-- 禁止 `# type: ignore`（无理由的类型作弊）
+- 禁止 `Any` 作为类型注解（除非调用方签名强制要求）。已知合理用法：JSON / 外部数据边界（`dict[str, Any]`、Web API handler 的返回值）、`astrbot.api` 运行时对象——这些是签名强制，不要为了「净化」去重构
+- 禁止 `# type: ignore`（无理由的类型作弊）。已知合理用法：`tests_offline.py` 里对桩对象做 monkeypatch（`method-assign`）、`services/web_api.py` 中离线桩替换 `request`（`assignment`），两处都带原因注释；新增 `type: ignore` 必须写明理由
 
 ## 注释规范
 

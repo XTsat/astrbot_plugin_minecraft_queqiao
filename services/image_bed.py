@@ -229,7 +229,7 @@ def _try_load_json(text: str):
     try:
         return json.loads(text)
     except ValueError:
-        pass
+        pass  # 整个响应不是合法 JSON，下面退回「从文本里抠第一个 JSON 对象」
     decoder = json.JSONDecoder()
     idx = 0
     while True:

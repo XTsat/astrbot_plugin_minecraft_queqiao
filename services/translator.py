@@ -20,6 +20,9 @@ import re
 from pathlib import Path
 from typing import Optional
 
+from astrbot.api import logger
+
+from ..core.constants import PLUGIN_NAME
 from ..core.models import (
     QueQiaoAchievement,
     QueQiaoTranslate,
@@ -79,7 +82,13 @@ class Translator:
             try:
                 with open(self._data_dir / "en_zh.json", encoding="utf-8") as f:
                     self._en2zh = json.load(f)
-            except Exception:
+            except FileNotFoundError:
+                # 翻译表是可选的：整体缺失按空表处理，翻译回退原文
+                self._en2zh = {}
+            except (OSError, ValueError) as exc:
+                logger.warning(
+                    f"[{PLUGIN_NAME}] ⚠️ 读取翻译表 en_zh.json 失败，按空表处理：{exc}"
+                )
                 self._en2zh = {}
         return self._en2zh
 
@@ -110,8 +119,14 @@ class Translator:
                         templates.append((re.compile(regex, re.IGNORECASE), zh))
                     except re.error:
                         continue
-            except Exception:
+            except FileNotFoundError:
+                # 模板表缺失时死亡消息按原文透传，不影响其它翻译链路
                 pass
+            except (OSError, ValueError) as exc:
+                logger.warning(
+                    f"[{PLUGIN_NAME}] ⚠️ 读取死亡模板表 death_en_templates.json 失败，"
+                    f"死亡消息回退原文：{exc}"
+                )
             self._death_templates = templates
         return self._death_templates
 

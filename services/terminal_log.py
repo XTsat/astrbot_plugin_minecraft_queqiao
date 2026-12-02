@@ -99,7 +99,7 @@ class TerminalLogStore:
                 self._legacy_file.with_name("terminal_logs.json.bak")
             )
         except OSError:
-            pass
+            pass  # 旧文件备份是尽力而为，失败不影响迁移后的读写
 
     def _read_file_locked(self, path: Path) -> dict[str, list[dict[str, str]]]:
         """读取单个分片文件，损坏/非预期结构时返回空。"""
@@ -138,7 +138,7 @@ class TerminalLogStore:
         try:
             (self._dir / f"{key}.json").unlink(missing_ok=True)
         except OSError:
-            pass
+            pass  # 过期分片删不掉只会多占磁盘，不必中断清理流程
 
     def _prune_locked(self) -> None:
         """删除超过保留天数的旧分片（含内存缓存）。"""

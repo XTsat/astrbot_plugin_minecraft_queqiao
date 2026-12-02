@@ -126,8 +126,12 @@ class ServerInstance:
             task.cancel()
             try:
                 await task
-            except (asyncio.CancelledError, Exception):
-                pass
+            except asyncio.CancelledError:
+                pass  # 取消是停止流程的正常路径
+            except Exception as exc:
+                logger.warning(
+                    f"[{PLUGIN_NAME}][{self.server_name}] ⚠️ 连接任务退出时异常：{exc}"
+                )
 
     # ---- 指令执行：鹊桥优先，RCON 兜底 ----
 

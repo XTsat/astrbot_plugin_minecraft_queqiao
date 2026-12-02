@@ -185,7 +185,9 @@ class MetricsCollector:
                 try:
                     q.get_nowait()
                     q.put_nowait(event_data)
-                except Exception:
+                except (asyncio.QueueEmpty, asyncio.QueueFull):
+                    # 消费者在这一瞬间清空或塞满队列时丢弃该帧：广播是尽力而为，
+                    # 不能为了一帧事件阻塞事件分发
                     pass
 
     def get_history(self, limit: int = 50) -> list[dict[str, Any]]:

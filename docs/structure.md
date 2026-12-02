@@ -56,7 +56,7 @@ core/constants.py 位于最底层，零内部依赖，不得 import 本插件其
 | 层 | 职责 | 可依赖 |
 |---|---|---|
 | `core/` | 协议、配置模型、连接与服务器实例；不接触 WebUI 与命令展示 | 仅标准库与 `core` 内部 |
-| `services/` | 可复用的服务（AI 会话、绑定、转发、图床、渲染、翻译、日志、监控、指标、Web API） | `core` |
+| `services/` | 可复用的服务（AI 会话、绑定、转发、图床、渲染、翻译、日志、监控、指标、Web API） | `core`（`main` 仅限 `if TYPE_CHECKING:` 的类型引用，见下） |
 | `handlers/` | 命令业务逻辑与多服务器选择 | `core` / `services` |
 | `main.py` | 编排层：持有各服务实例、注册命令与事件，不实现具体业务细节 | 全部 |
 
@@ -65,6 +65,7 @@ core/constants.py 位于最底层，零内部依赖，不得 import 本插件其
 - 新常量 / 协议名 / 事件名 → `core/constants.py`，**禁止在业务代码里硬编码事件名或 API 名字符串**
 - 新配置项 → `_conf_schema.json` + `core/models_config.py`（流程见 [`config.md`](config.md)）
 - 新工具 / 服务 → `services/`；新命令业务 → `handlers/commands.py` 或 `main.py` 的命令组
+- `services/` 反向引用 `main` 的唯一例外是**类型注解**：`services/web_api.py` 在 `if TYPE_CHECKING:` 里 `from ..main import MinecraftQueQiaoPlugin`，运行期不导入、不构成循环依赖。除此之外不得在 `services/` / `handlers/` 里 import `main`（需要插件实例能力时由 `main.py` 注入）
 
 ## services 清单与边界
 

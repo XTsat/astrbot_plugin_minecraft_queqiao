@@ -34,7 +34,7 @@ def read_host_meminfo() -> dict[str, int] | None:
         if "MemTotal" in values and "MemAvailable" in values:
             return values
     except (OSError, ValueError, IndexError):
-        pass
+        pass  # 读不到 /proc/meminfo（非 Linux 或容器限制）时返回 None，由调用方按跨机处理
     return None
 
 

@@ -814,7 +814,7 @@ class WebApiController:
         try:
             limit = int(request.query.get("limit", 50))
         except (AttributeError, ValueError, TypeError):
-            pass
+            pass  # 前端传了非法 limit 就按默认 50 条返回
         return json_response({"events": self.metrics.get_history(limit=limit)})
 
     async def stream_events(self) -> Any:
@@ -831,7 +831,7 @@ class WebApiController:
                     except asyncio.TimeoutError:
                         yield ": ping\n\n"
             except asyncio.CancelledError:
-                pass
+                pass  # 客户端主动断开 SSE，属正常收尾
             finally:
                 self.metrics.unsubscribe(queue)
 
@@ -2532,7 +2532,7 @@ class WebApiController:
                 else:
                     bucket_seconds = max(60, int(float(raw_bucket)))
             except ValueError:
-                pass
+                pass  # 非法 bucket 参数回落默认粒度
         return range_hours, bucket_seconds
 
     async def save_monitor_settings(self) -> Any:
