@@ -33,7 +33,7 @@
 | `author` | `XTsat` | 市场身份为 `XTsat/astrbot_plugin_minecraft_queqiao` |
 | `repo` | `https://github.com/XTsat/astrbot_plugin_minecraft_queqiao` | HTTPS GitHub 仓库根地址 |
 | `tags` | `Minecraft`、`我的世界`、`鹊桥`、`消息互联`、`图片互通`、`群服互通`、`AI聊天`、`跨平台` | 全量检索关键词 |
-| `astrbot_version` | `">=4.10.4"` | 与本项目实际支持的最低 AstrBot 版本一致 |
+| `astrbot_version` | `">=4.26.0"` | 按实际依赖定：`services/web_api.py` 依赖 `astrbot.api.web`，该模块自 v4.26.0 起才有 |
 | `support_platforms` | **未生效** | 文件里当前写的是 `platform:`，加载器不读该字段，见下节注意 |
 | `category` | 未填（可选字段） | 未填的影响见「市场侧行为」：不影响浏览与安装，只是不进任何分类标签 |
 | `short_desc` | 未填（可选字段） | 不填时市场卡片回落到 `desc` |
