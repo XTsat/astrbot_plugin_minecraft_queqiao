@@ -30,7 +30,7 @@
 ### scope：一个词，取模块名
 
 - 小写单词，取受影响模块或目录名。本项目常用：`config`、`bridge`、`queqiao`、`ai`、`format`、`dashboard`、`log`、`readme`、`docs`、`deps`。
-- 全项目同性质、无明确模块的改动**省略 scope**，不要硬凑（如 `refactor: 移除无理由的 type: ignore`、`chore: 发布 v0.9.1`）。
+- 全项目同性质、无明确模块的改动**省略 scope**，不要硬凑（如 `refactor: 移除无理由的 type: ignore`、`chore: 发布 v0.9.2`）。
 - 禁止 `misc`、`update`、`all`、`various`、`fix` 这类无信息量的 scope，也不要把文件名当 scope（写 `dashboard` 而不是 `app.js`，写 `bridge` 而不是 `message_bridge.py`）。
 
 ### subject：一句话说清做了什么
@@ -92,7 +92,7 @@
 
 - 采用 **SemVer**：新功能 → `minor` 递增；bug 修复 / 小改进 → `patch` 递增；破坏性变更（删掉上一版已发布的功能、配置项改名等）同样按 SemVer 判定档位，规则见 [`changelog.md`](changelog.md)。
 - **只在准备发布时递增**：单个功能 / 修复提交不碰版本号；一次发版汇总多个独立提交、合并到指定版本时才确认版本号——逐次递增会让版本号随提交次数突进，与实际发布节奏脱节。发版时机与流程见 [`changelog.md`](changelog.md)。
-- **唯一版本源**：`metadata.yaml` 的 `version` 字段（`vX.Y.Z` 格式，AstrBot 读取的插件版本，当前为 `v0.9.1`）。任何地方需要「插件版本」都以它为准。
+- **唯一版本源**：`metadata.yaml` 的 `version` 字段（`vX.Y.Z` 格式，AstrBot 读取的插件版本，当前为 `v0.9.2`）。任何地方需要「插件版本」都以它为准。
 - **辅助位置不是版本源**，不决定版本号：`main.py` 中 `@register` 传入的版本号、`README.md` / `README_en.md` 的版本徽章。**日常提交不动它们；准备发布时必须一次性同步到同一个新版本号**，不得残留旧版本号或自相矛盾的版本字样。也不要新增此类重复版本号——需要展示版本时从 `metadata.yaml` 读取，不手写。
 - 发版一致性：`metadata.yaml` 的 `version` = CHANGELOG 新版本段号 = `git tag vX.Y.Z`，三者必须是同一个号；tag 推送同样需用户确认（授权规则见上一节）。
 

@@ -29,7 +29,7 @@
 | `name` | `astrbot_plugin_minecraft_queqiao` | 与目录名一致 |
 | `display_name` | `Minecraft 鹊桥互通` | README 中文版 `h1` 取这个值 |
 | `desc` | `通过鹊桥模组连接 Minecraft 服务器，实现消息互通、图片互通、服务器管理与 AI 聊天` | 市场卡片与 WebUI 详情页沿用 |
-| `version` | `v0.9.1` | **唯一版本源**；`main.py` 的 `@register` 版本号与两份 README 徽章只是辅助位置，不决定版本号 |
+| `version` | `v0.9.2` | **唯一版本源**；`main.py` 的 `@register` 版本号与两份 README 徽章只是辅助位置，不决定版本号 |
 | `author` | `XTsat` | 市场身份为 `XTsat/astrbot_plugin_minecraft_queqiao` |
 | `repo` | `https://github.com/XTsat/astrbot_plugin_minecraft_queqiao` | HTTPS GitHub 仓库根地址 |
 | `tags` | `Minecraft`、`我的世界`、`鹊桥`、`消息互联`、`图片互通`、`群服互通`、`AI聊天`、`跨平台` | 全量检索关键词 |
