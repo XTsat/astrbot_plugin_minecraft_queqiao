@@ -8068,10 +8068,12 @@ assert "ai_new_command" in _P60.SOFT_CONFIG_KEYS
 assert "ai_reset_command" in _P60.SOFT_CONFIG_KEYS
 print("OK  UMO 三档归属 / 历史裁剪 / 重置整句匹配 / 配置与 schema 对齐 / 软更新键 全通过")
 
-print("\n=== 64. AGENTS.md 指令预算（超出会被静默截断） ===")
+print("\n=== 64. AGENTS.md 入口预算与 docs/ 细则页完整性 ===")
 
 # AGENTS.md 会被当作工作区指令加载，超过 65536 字节时尾部会被静默截断
-# （实测发生过：检查清单与附录直接消失）。这里守住预算，超了就报错而不是静默失效。
+# （实测发生过：检查清单与附录直接消失）。v0.3.2 起入口只放硬规则与索引、
+# 细则正文在 docs/，所以这里同时守三件事：入口预算、细则页齐全、链接不悬挂
+# ——缺页或死链都等于那一类规则静默失效（对齐上游 check-anchors 的口径）。
 _agents64 = pathlib.Path(__file__).with_name("AGENTS.md")
 _agents_bytes64 = len(_agents64.read_bytes())
 # 名义预算是 65536，但实测在 65300~65400 之间就开始被截断（65308 未截、65369 已截），
@@ -8079,14 +8081,38 @@ _agents_bytes64 = len(_agents64.read_bytes())
 _AGENTS_LIMIT = 65300
 assert _agents_bytes64 <= _AGENTS_LIMIT, (
     f"AGENTS.md 已 {_agents_bytes64} 字节，超过 {_AGENTS_LIMIT} 的安全线（实测此线以上"
-    "会被截断，尾部检查清单与附录静默消失）；请压缩重复内容而不是删规则"
+    "会被截断，入口尾部的索引表静默消失）；请把细则下移到 docs/ 而不是删规则"
 )
-# 尾部必须完整：最后一节是附录，且文件的最后一条内容存在
 _agents_text64 = _agents64.read_text(encoding="utf-8")
-assert _agents_text64.rstrip().endswith("避免回声刷屏"), "AGENTS.md 末尾内容不完整"
-assert "## 附录：已知设计细节与注意点" in _agents_text64, "AGENTS.md 附录缺失"
+assert "## 7. 文档维护规范（强制）" in _agents_text64, "AGENTS.md 细则索引缺失"
 assert "## 9. 最终检查清单" in _agents_text64, "AGENTS.md 检查清单缺失"
-print(f"OK  AGENTS.md {_agents_bytes64} 字节（安全线 {_AGENTS_LIMIT}），尾部完整")
+
+# docs/ 必须整套带走：少一页 = 那一页承载的规则静默失效
+_DOCS_REQUIRED = (
+    "structure", "code", "config", "metadata", "readme", "changelog",
+    "changelog-format", "commit", "notes", "checklist", "views", "queqiao",
+)
+_docs_dir64 = _agents64.with_name("docs")
+_docs_missing64 = [n for n in _DOCS_REQUIRED if not (_docs_dir64 / f"{n}.md").is_file()]
+assert not _docs_missing64, f"docs/ 缺页：{_docs_missing64}（缺页 = 那一类规则静默失效）"
+
+# 相对链接悬挂 = 索引指向的规则读不到；只校验本地相对链接，外链不探测
+import re as _re64
+
+_docs_dangling64 = []
+for _doc64 in [_agents64, *sorted(_docs_dir64.glob("*.md"))]:
+    for _hit64 in _re64.finditer(r"\[[^\]]*\]\(([^)\s]+)\)", _doc64.read_text(encoding="utf-8")):
+        _link64 = _hit64.group(1).split("#")[0]
+        if not _link64 or _link64.startswith(("http://", "https://", "mailto:")):
+            continue
+        if not (_doc64.parent / _link64).exists():
+            _docs_dangling64.append(f"{_doc64.name} -> {_link64}")
+assert not _docs_dangling64, "文档相对链接悬挂：" + "; ".join(_docs_dangling64)
+
+print(
+    f"OK  AGENTS.md {_agents_bytes64} 字节（安全线 {_AGENTS_LIMIT}）、"
+    f"docs/ {len(_DOCS_REQUIRED)} 页齐全、相对链接无悬挂"
+)
 
 print("\n=== 65. metadata.yaml 的平台列表 ===")
 
