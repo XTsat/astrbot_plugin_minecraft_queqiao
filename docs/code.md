@@ -7,7 +7,7 @@
 
 ## 技术栈与依赖
 
-- **Python 3.12+**（AstrBot ≥ 4.26.0 的运行要求：`astrbot.api.web` 自 v4.26.0 才有，Web API 依赖它），现代联合类型写法（`dict | None`、`list[dict]`、`tuple[str, str]`）
+- **Python 3.12+**（AstrBot ≥ 4.29.0 的运行要求：`astrbot.api.web` 自 v4.26.0 才有、`views/` 页面目录自 v4.29.0 才有），现代联合类型写法（`dict | None`、`list[dict]`、`tuple[str, str]`）
 - **AstrBot API**：`astrbot.api.star`（Context, Star, StarTools, register）、`astrbot.api.event`（filter, AstrMessageEvent, MessageChain）、`astrbot.api`（logger, AstrBotConfig）、`astrbot.api.message_components`（Plain / Image / Reply）、`astrbot.api.web`（Web API 响应工具）、`astrbot.core.star.filter.command`（GreedyStr）。各符号的准确来源见下文「AstrBot API 导入路径」——**不要凭记忆猜导入路径**
 - **依赖管理**：`requirements.txt` 中声明。`websockets>=12.0` 为鹊桥连接**必需**；`aio-mc-rcon>=3.2.0`（直连 RCON 兜底）与 `aiohttp>=3.11.18`（内置图片 HTTP 服务）**一律惰性 import**（在方法内 import），缺失时仅相关功能降级，不影响其余功能
 - AstrBot 运行时已自带的依赖（如 `aiohttp`、`certifi`）可在惰性 import 中引用，import 失败时优雅降级

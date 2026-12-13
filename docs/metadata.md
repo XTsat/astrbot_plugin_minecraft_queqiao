@@ -33,7 +33,7 @@
 | `author` | `XTsat` | 市场身份为 `XTsat/astrbot_plugin_minecraft_queqiao` |
 | `repo` | `https://github.com/XTsat/astrbot_plugin_minecraft_queqiao` | HTTPS GitHub 仓库根地址 |
 | `tags` | `Minecraft`、`我的世界`、`鹊桥`、`消息互联`、`图片互通`、`群服互通`、`AI聊天`、`跨平台` | 全量检索关键词 |
-| `astrbot_version` | `">=4.26.0"` | 按实际依赖定：`services/web_api.py` 依赖 `astrbot.api.web`，该模块自 v4.26.0 起才有 |
+| `astrbot_version` | `">=4.29.0"` | 按实际依赖定：`services/web_api.py` 依赖 `astrbot.api.web`（v4.26.0 起），而仪表盘页面在 `views/` 目录、该目录自 v4.29.0 起才被识别，取两者较高者 4.29.0 |
 | `support_platforms` | **未生效** | 文件里当前写的是 `platform:`，加载器不读该字段，见下节注意 |
 | `category` | 未填（可选字段） | 未填的影响见「市场侧行为」：不影响浏览与安装，只是不进任何分类标签 |
 | `short_desc` | 未填（可选字段） | 不填时市场卡片回落到 `desc` |
@@ -71,7 +71,7 @@
 
 - **`name` 必须与页面目录名一致**（本项目 `views/dashboard/` → `name: dashboard`）。对不上就等于没声明。
 - **声明的原因只有一个**：WebUI 侧边栏条目、悬停卡片标题、插件详情页的页面标题都取「视图 `title`」，**没声明时回落成目录名**——早期没这条声明时，用户在侧边栏看到的入口叫 `dashboard`。`index.html` 的 `<title>` 只管浏览器标签页，管不到这里。
-- **版本门槛**：`views` 自 AstrBot 4.30.0 起才被读取；4.26～4.29 上静默忽略，页面照常可用、只是显示名回落成 `dashboard`。因为这是纯显示降级，`astrbot_version` 仍保持 `>=4.26.0`，不为它抬门槛。
+- **版本门槛**：`views/` 页面目录自 AstrBot **4.29.0** 起才被识别（更早只认 `pages/`，本项目页面已迁到 `views/`，故 `astrbot_version` 定为 `>=4.29.0`）；`views[].title` 作页面标题显示自 **4.30.0** 起，**4.29.x 上页面正常但显示名回落成目录名 `dashboard`**（要 4.29.x 也显示标题，需补 `.astrbot-plugin/i18n/<locale>.json` 的 `views.dashboard.title`；本项目未接）。
 - 其余字段按需再补，别为了「看起来规范」堆声明：`target`（ChatUI 消息卡片 / 右侧工作台）、`actions`（**独立页面声明即加载报错**）、`version`（契约版本）。
 - 声明形态、`views/` 与 `pages/` 的迁移规则、bridge 通信与错误兜底，见 [`views.md`](views.md)。改完 `metadata.yaml` 要**重载插件**才生效（侧边栏不会自动刷新）。
 

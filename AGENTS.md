@@ -7,13 +7,13 @@
 > **来源**：本文件是 [agent-templates](https://github.com/XTsat/agent-templates) 的 `templates/astrbot-plugin/AGENTS.md` 副本，最新版见该仓库 `main` 分支；已回填本项目的插件名、命令前缀、目录结构与特有约定。
 > 用户说「更新 AGENTS」时：拉取来源模板最新版 → 跑上游 `tools/sync-check.sh <本项目路径>` 拿缺失清单（版本号一致 ≠ 正文齐全，核对同目录 `check-anchors.txt`）→ 与本地逐节比对（**含 `docs/` 各细则页**）→ 合并（保留本项目已回填的插件名、命令前缀、目录结构与项目特有约定）→ 展示 diff 与改动清单，等用户确认后落盘，并把头部「模板版本」改为合并到的版本。**`docs/` 必须整个带走**——缺页 = 那一类规则静默失效。**禁止整文件覆盖**。
 >
-> 与模板的已回填差异：采用分层多文件架构（`core/` + `services/` + `handlers/`，非单文件）；日志使用二级前缀 `[{PLUGIN_NAME}][{server_name}]`；WebUI 页面在 `views/dashboard/`（原生 JS）；Python 3.12+（AstrBot ≥ 4.26.0）；维护双 README（中文为权威源）；README 头部保留版本徽章；另含模板未覆盖的项目专题页 [`docs/queqiao.md`](docs/queqiao.md)——鹊桥协议与连接层、指令通道超时语义、AI 触发与三前缀、游戏内 AI 会话；并已同步上游新增的 [`docs/llm.md`](docs/llm.md)（模型调用）与 [`docs/llm-tools.md`](docs/llm-tools.md)（LLM 工具）。
+> 与模板的已回填差异：采用分层多文件架构（`core/` + `services/` + `handlers/`，非单文件）；日志使用二级前缀 `[{PLUGIN_NAME}][{server_name}]`；WebUI 页面在 `views/dashboard/`（原生 JS）；Python 3.12+（AstrBot ≥ 4.29.0）；维护双 README（中文为权威源）；README 头部保留版本徽章；另含模板未覆盖的项目专题页 [`docs/queqiao.md`](docs/queqiao.md)——鹊桥协议与连接层、指令通道超时语义、AI 触发与三前缀、游戏内 AI 会话；并已同步上游新增的 [`docs/llm.md`](docs/llm.md)（模型调用）与 [`docs/llm-tools.md`](docs/llm-tools.md)（LLM 工具）。
 
 ---
 
 ## 1. 项目概览
 
-`astrbot_plugin_minecraft_queqiao` 是 AstrBot 插件（要求 AstrBot ≥ 4.26.0）：通过[鹊桥（QueQiao）](https://github.com/17TheWord/QueQiao) 模组连接 Minecraft 服务器，实现群服消息互通、图片互通、服务器管理与 AI 聊天。
+`astrbot_plugin_minecraft_queqiao` 是 AstrBot 插件（要求 AstrBot ≥ 4.29.0）：通过[鹊桥（QueQiao）](https://github.com/17TheWord/QueQiao) 模组连接 Minecraft 服务器，实现群服消息互通、图片互通、服务器管理与 AI 聊天。
 
 - 核心能力：**消息互通**（游戏 ↔ 外部会话双向转发、回环抑制、富文本剥离）、**图片互通**（ChatImage / 内置 HTTP / 第三方图床）、**服务器管理**（多服务器、状态与在线玩家、远程指令、直连 SLP / RCON 兜底）、**AI 聊天**（游戏内聊天前缀触发 LLM）、**WebUI 仪表盘**（服务器配置、互通终端、性能监控、图床与面板偏好）
 - 配置结构**参照** [astrbot_plugin_minecraft_adapter](https://github.com/railgun19457/astrbot_plugin_minecraft_adapter)，连接方式**替换**为鹊桥 V2 协议（WebSocket + `echo` 请求响应关联）；协议文档见 <https://github.com/17TheWord/queqiao-docs>
@@ -25,7 +25,7 @@
 
 ## 3. 技术栈与依赖
 
-Python **3.12+**（AstrBot ≥ 4.26.0 的运行要求），现代联合类型写法（`dict | None`）。依赖只进 `requirements.txt`：`websockets` 为鹊桥连接必需；`aio-mc-rcon`（直连 RCON 兜底）与 `aiohttp`（内置图片 HTTP 服务）**一律惰性 import**，缺失仅降级相关功能。细则见 [`docs/code.md`](docs/code.md)。
+Python **3.12+**（AstrBot ≥ 4.29.0 的运行要求），现代联合类型写法（`dict | None`）。依赖只进 `requirements.txt`：`websockets` 为鹊桥连接必需；`aio-mc-rcon`（直连 RCON 兜底）与 `aiohttp`（内置图片 HTTP 服务）**一律惰性 import**，缺失仅降级相关功能。细则见 [`docs/code.md`](docs/code.md)。
 
 ## 4. 核心代码规范
 
@@ -53,7 +53,7 @@ Python **3.12+**（AstrBot ≥ 4.26.0 的运行要求），现代联合类型写
 - **`hint` 只写用户必须知道的事**：填这一项前非知道不可的就写全（占位符表、格式示例、取值后果都在这里，别让人去翻 README），不是非知道不可的原理、依据、变更历史一概删掉——长度跟着必要性走，不以字数论。细则见 [`docs/config.md`](docs/config.md)。
 - 让用户选模型用 `_special: "select_provider"`，**留空 = 当前会话的对话模型**；解析与失败处理见 [`docs/llm.md`](docs/llm.md)。
 - 依赖新版才有的字段或能力（如 `views` 的 ChatUI target）时，必须在 `metadata.yaml` 的 `astrbot_version` 写下限——旧版对未知字段**静默忽略**，填了不生效且不报错。
-- **页面显示名**：独立插件页的侧边栏 / 悬停卡片 / 详情页标题只认 `metadata.yaml` 的 `views[].title`，**不声明就回落成页面目录名**；目录名不像给人看的名词时声明一条最小 `views`（`name` 必须等于目录名）。`views` 自 AstrBot 4.30.0 起才被读取，更早版本静默回落、页面与功能照常，属纯显示降级，不必因此抬高 `astrbot_version`。细则见 [`docs/metadata.md`](docs/metadata.md)。
+- **页面显示名**：独立插件页的侧边栏 / 悬停卡片 / 详情页标题只认 `metadata.yaml` 的 `views[].title`，**不声明就回落成页面目录名**；目录名不像给人看的名词时声明一条最小 `views`（`name` 必须等于目录名）。注意版本分界：`views/` 页面目录自 AstrBot 4.29.0 起才被识别（更早只认 `pages/`），`views[].title` 作页面标题显示自 4.30.0 起——本项目页面在 `views/` 下、`astrbot_version` 以 4.29.0 为下限，4.29.x 上标题回落为目录名。细则见 [`docs/metadata.md`](docs/metadata.md)。
 - 前端需要跨刷新保持的状态一律走后端落盘（`panel_prefs.json`），沙箱 iframe 里没有本地存储——见 [`docs/views.md`](docs/views.md)。
 
 ## 6. 指令注册与命令清单

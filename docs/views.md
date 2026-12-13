@@ -37,7 +37,7 @@
   - 要把页面挂到 ChatUI 消息卡片或右侧工作台：`target: chat_message` / `chat_workbench` / `chat_workbench_with_launcher`（不声明就只会是独立页面，永远进不了聊天消息）；
   - 要允许页面提交交互动作：`actions: [...]` 动作白名单（**独立页面不要声明**，声明了加载直接报错）；
   - 要显式指定契约版本：`version`。
-- **版本门槛**：`views` 声明自 AstrBot **4.30.0** 起才被读取（更早版本静默忽略，页面的显示名回落到 `dashboard`，页面本身照常可用）；本项目 `astrbot_version` 仍是 `>=4.26.0`，因为这个降级只是显示名，不影响功能。
+- **版本门槛**：`views/` 页面目录自 AstrBot **4.29.0** 起被识别（更早只认 `pages/`）；`views[].title` 作页面标题显示自 **4.30.0** 起，4.29.x 上页面正常、显示名回落成 `dashboard`。本项目已用 `views/` 目录，故 `astrbot_version` 定为 `>=4.29.0`（不为标题显示硬抬到 4.30.0，也不接 i18n）。
 - 新增/删除页面目录后要**重载插件**；只改静态资源刷新页面即可。
 - 页面新增/改名/删除时，同步 README 功能板块与 CHANGELOG（规则见 [`readme.md`](readme.md) 的「何时必须更新 README」）。
 

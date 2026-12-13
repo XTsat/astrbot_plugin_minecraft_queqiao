@@ -19,7 +19,7 @@ support_platforms:
   - wechatpadpro
   - telegram
   - discord
-astrbot_version: ">=4.26.0"
+astrbot_version: ">=4.29.0"
 # WebUI 侧边栏 / 插件详情页显示的页面名取自这里（不声明时回落到目录名 dashboard）
 views:
   - name: dashboard
