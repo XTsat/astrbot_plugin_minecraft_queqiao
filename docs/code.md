@@ -90,6 +90,7 @@ class MinecraftQueQiaoPlugin(Star):
 ## 日志
 
 - **日志来源唯一**：`from astrbot.api import logger`。**禁止** `import logging` / `logging.getLogger(...)`，**禁止** `loguru` 等第三方日志库——`astrbot.api` 的 logger 会按调用方模块自动路由到插件专属 logger（`astrbot.plugin.<插件名>`），自建 logger 会让插件详情页的独立日志等级与筛选失效。
+- **存量同样受检**：老代码、fork 带进来的代码没有豁免。`tools/sync-check.sh <项目路径>` 会扫全仓 `.py`，要求至少一处 `from astrbot.api import logger`，且全仓没有 `import logging` / `logging.getLogger(` / `loguru`；输出「代码」栏为 `❗日志存量` 即不合格，与版本落后无关。改到哪一段就迁哪一段，直到该栏变 ✅。
 - 统一 `logger.info/warning/error`，**必须带二级前缀** `[{PLUGIN_NAME}][{server_name}]`，如 `[astrbot_plugin_minecraft_queqiao][生存服] 连接成功`（`server_name` 即鹊桥 `server_name`）
 - 错误信息带 emoji 前缀（`❌`、`⚠️`）
 - 精确捕获异常类型（`asyncio.TimeoutError`、`OSError`），禁止空 `except: pass`（除非注释说明理由）
@@ -108,6 +109,17 @@ class MinecraftQueQiaoPlugin(Star):
 - 后台/周期任务用 `asyncio.create_task` 并**保留任务句柄**（存到 `self._tasks[...]` 之类属性），`terminate()` 中统一取消；不留句柄的任务会变成无法管理的僵尸任务
 - 采样、清理等周期任务用 `asyncio.sleep` 循环，退出时取消（如 `services/monitor.py` 的 `_loop` / `_realtime_loop` 采样循环、`core/queqiao_client.py` 的重连等待）
 - 图片处理与文件落盘等重活用 `asyncio.to_thread` 避免阻塞事件循环（如 E33Chat 图片缩放、媒体文件写入）
+
+## 生图与中文字体
+
+插件自己画图（Pillow / matplotlib / 本地渲染成图片再发送）时：
+
+- **不得假定系统里有中文字体**：官方镜像与精简容器常常没有中文字体，缺字体时 Pillow 会把汉字画成方块且**不报错**，只在用户那边看到豆腐块。字体文件必须**随插件走**（如 `assets/fonts/`），用 `ImageFont.truetype(<插件内绝对路径>)` 加载；不要写死 `/usr/share/fonts/...` 这类宿主机路径（容器里通常不存在），也不要靠 `fc-list` 能查到某款字体。
+- **加载失败要可诊断**：`truetype` 用 try/except 包住，记 `logger.warning` 后回落 `ImageFont.load_default()`——图能出、日志能看出是字体问题，不因缺字体直接抛异常。
+- **优先推荐精简中文字体，不强制**：体积敏感时优先用 [TTF-Min](https://github.com/XTsat/TTF-Min)，它把思源黑体 / 思源宋体 / 更纱黑体 / 阿里巴巴普惠体按《通用规范汉字表》（8105 字 + 常用英文与标点）子集化，体积为原字体的 15%~25%（思源黑体 19 MB → 4.7 MB，最小的阿里巴巴普惠体 Regular OTF 约 1.9 MB）。**已有可用中文字体的项目不必替换**，只要不出现豆腐块即可。
+- **知道精简字体的边界**：不含 8105 字表外的生僻字（部分人名、地名用字）、繁体、日文假名与 emoji。用户内容可能出现这些字符时改用完整字体，或在 README 写明不支持范围。
+- **许可证随字体一起带走**：分发字体时把原字体 LICENSE 放到同一目录（思源黑体 / 思源宋体 / 更纱黑体为 SIL OFL 1.1），README 注明字体名称、来源与许可证；阿里巴巴普惠体体积最小，但再分发条款须按官方授权页核对后再打包。
+- **字体路径可配置**：提供「字体文件路径」配置项，默认指向内置字体（留空 = 用内置），用户想换字体不必改代码；路径不存在时按上面的方式记日志并回落。
 
 ## 回复消息
 

@@ -27,6 +27,8 @@
 | `_special` | 特殊控件，如本项目 `ai.persona_id` 用 `"select_persona"` 调人格选择器 |
 
 - 配置分组用 `object` 嵌套表达（子 schema 放 `items`），WebUI 按层级展示；**不要在 schema 里发明分组字段**。什么时候分组、怎么折叠见「分组与折叠」
+- **`hint` 只写用户必须知道的事**：填这一项前非知道不可的就写全（占位符与变量表、格式示例、取值后果都放这里，用户不用去翻 README）；不是非知道不可的原理、实现依据、变更历史、上游行为推演、内部提示词全文一律删掉。长度跟着必要性走——一句话够就一句，确实需要列 10 个占位符就列 10 个，**不以字数论好坏**。判据：假设用户只点开这一条问号，能不能把值填对？能就是够用，多的都是噪音。
+- 让用户选模型用 `_special: "select_provider"`，**留空 = 当前会话的对话模型**（回落当前会话模型，必须留空可用）；解析与失败处理见 [`llm.md`](llm.md)。
 - 配置项在文档（README 配置表、CHANGELOG）中引用时，**中文名在前、英文 key 在后**：统一写成「中文名（`key`）」，例如「图床上传超时（`image_upload.timeout`）」「AI 触发前缀（`prefix.game_to_ai`）」；中文名取自 `_conf_schema.json` 的 **`description`** 字段（`hint` 是问号提示，不要用它当配置名），`key` 用反引号包裹
 - 配置持久化：`self.config[...]` 读写 → `self.config.save_config()` 保存；面板链路由 `config.save_config_async(new_conf)` 原子落盘（见「面板『保存即生效』路径」）
 - 数据文件存于插件数据目录（`StarTools.get_data_dir("astrbot_plugin_minecraft_queqiao")`，即 `core/constants.py` 的 `PLUGIN_DATA_DIR`）。**不要写进插件自身目录**：插件目录在更新/重装时会被整体覆盖，用户数据会直接丢失

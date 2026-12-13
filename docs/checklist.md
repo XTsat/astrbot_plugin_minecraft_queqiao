@@ -33,9 +33,10 @@
 - [ ] **改了连接层**（`core/queqiao_client.py`、`server_manager.py`）→ 已考虑反向模式下同端口多服务器共享一个 WS Server（`SharedReverseServer`，按 `x-self-name` 路由）；`call_api()` 发送前已登记 waiter，`echo` 关联时序未被破坏；断开时 `_fail_pending()`；「超时 ≠ 失败」，超时不得换通道重发（细则见 [`queqiao.md`](queqiao.md)）
 - [ ] **改了事件编排 / AI 触发** → 游戏内一条消息只命中一条路径（AI 前缀优先且命中即 return），指令事件不进 AI 分支；前缀匹配走 `prefix_matches()` / `strip_prefix()` 而非 `str.startswith`；总开关优先于前缀（细则见 [`queqiao.md`](queqiao.md)）
 - [ ] **改了面板**（`pages/dashboard/`）→ 需要跨刷新保持的状态走后端落盘（`panel_prefs.json` + `/panel/prefs`），未依赖沙箱 iframe 里的 `localStorage`；接口契约前后端同改（细则见 [`views.md`](views.md)）
+- [ ] **改了生图 / 图片渲染** → 中文字体随插件带（不假定系统里有），缺字体时图仍能出、日志能定位是字体问题；字体许可证与来源已随包并写进 README（细则见 [`code.md`](code.md) 的「生图与中文字体」）
 - [ ] **改了 `_conf_schema.json`** → 保持扁平结构、无自造外壳；分组与折叠自洽；面板可改字段已进 `SOFT_CONFIG_KEYS` 与 `apply_soft_config`（细则见 [`config.md`](config.md)）
 - [ ] **改了 `metadata.yaml`** → 必填四项非空且 `name` 与目录名一致、`repo` 合规、`category` 是推荐分类 ID（单值，不与 `tags` 混用）、`tags` 全量、平台列表格式正确且写在 `support_platforms`（本项目现状仍是 `platform`，改时一并处理）；`astrbot_version` 只在能明确最低支持版本、或用了新版才有的能力时才写（细则见 [`metadata.md`](metadata.md)）
 - [ ] **发版** → `metadata.yaml` 的 `version` = CHANGELOG 新版本段号 = `git tag vX.Y.Z` 三者同号；辅助位置（`main.py` 的 `@register`、两个 README 的版本徽章）已同步到同一新号，无残留旧号；tag 推送已取得用户本轮确认（细则见 [`commit.md`](commit.md)）
-- [ ] **改了 `AGENTS.md` 或 `docs/`** → 已跑 `python3 tests_offline.py`（其中守着 `AGENTS.md` 入口体积预算、`docs/` 12 页齐全、文档相对链接无悬挂，以及 `metadata.yaml` 平台列表的结构断言）；`docs/` 新增页已进 `AGENTS.md` 的细则索引
+- [ ] **改了 `AGENTS.md` 或 `docs/`** → 已跑 `python3 tests_offline.py`（其中守着 `AGENTS.md` 入口体积预算、`docs/` 14 页齐全、文档相对链接无悬挂，以及 `metadata.yaml` 平台列表的结构断言）；`docs/` 新增页已进 `AGENTS.md` 的细则索引
 - [ ] **改了 `README.md` / `README_en.md`** → 头部首行图标 `<img src="logo.png" alt="插件名" width="160" />` 中英两版都有且 `alt` 已填、版本徽章位置未误删；配置板块 > 4 项已按类别分组、单类 ≥ 4 项用 `<details>` 折叠且 summary 自解释、首次必填的关键配置没藏进折叠；未写分步安装与许可证章节（细则见 [`readme.md`](readme.md)）
 - [ ] **新增 / 修改依赖** → 只进 `requirements.txt`；`aio-mc-rcon` / `aiohttp` 保持惰性 import，缺失时降级而非报错（细则见 [`code.md`](code.md)）

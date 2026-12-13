@@ -8091,6 +8091,7 @@ assert "## 9. 最终检查清单" in _agents_text64, "AGENTS.md 检查清单缺�
 _DOCS_REQUIRED = (
     "structure", "code", "config", "metadata", "readme", "changelog",
     "changelog-format", "commit", "notes", "checklist", "views", "queqiao",
+    "llm", "llm-tools",
 )
 _docs_dir64 = _agents64.with_name("docs")
 _docs_missing64 = [n for n in _DOCS_REQUIRED if not (_docs_dir64 / f"{n}.md").is_file()]
