@@ -21,7 +21,7 @@
 
 - [ ] **验证命令**：在最后一次改动之后重跑三条并全部通过——`python3 tests_offline.py`、`ruff check main.py core services handlers`、`python3 -m py_compile main.py core/*.py services/*.py handlers/*.py`（命令口径与原因见 [`commit.md`](commit.md)）
 - [ ] **CHANGELOG 同步**：`[Unreleased]` 已更新且**只写相对上一版（上一次发布）的变化**；同一变化的多条已合并为一条；条目面向用户（无内部实现细节、无代码标识符与文件路径、无空话）；**保留了他人的既有记录**，没有整文件覆盖（细则见 [`changelog.md`](changelog.md)）
-- [ ] **CHANGELOG 折叠结构**：`[Unreleased]` 与最近 3 个版本段保持展开；第 4 个起**每个版本段各自一个** `<details><summary>版本号 (日期) — 一句话总结</summary>`；首个折叠段之前有 `---` 分隔 + 一行说明；带 `> ⚠️ 破坏性变更`（或含 `### 移除`）的版本无论多老都不折叠、整段完整；日常提交不动折叠结构（细则见 [`changelog-format.md`](changelog-format.md)）
+- [ ] **CHANGELOG 折叠结构**：`[Unreleased]` 与最近 3 个版本段保持展开；第 4 个起**每个版本段各自一个** `<details><summary>版本号 (日期) — 一句话总结</summary>`；首个折叠段之前有 `---` 分隔 + 一行说明；带 `> ⚠️ 破坏性变更`（或含 `### 移除`）的版本默认不折叠、整段完整（确已过时、无需迁移的极老版本可折叠，但保留移除 / 标记记录）；日常提交不动折叠结构（细则见 [`changelog-format.md`](changelog-format.md)）
 - [ ] **版本号**：日常任务**未**递增版本号；仅发版任务才改 `metadata.yaml` 的 `version`，且与 CHANGELOG 新版本段号、`git tag vX.Y.Z` 一致（细则见 [`commit.md`](commit.md)）
 - [ ] **命令表**：新增 / 修改 / 删除命令时，已同步 [`../README.md`](../README.md) 的 `## 指令` 表与 [`queqiao.md`](queqiao.md) 的命令清单
 - [ ] **提交信息**：Conventional Commits 格式 + 内容标准——type 按「使用者得到什么」选（不是按改了哪些文件）、scope 是一个模块词或无、subject ≤ 28 汉字且只讲一件事、正文只在确有 diff 看不出来的内容时才写（无则留空）、footer 按需已补、空话与过程描述已删（细则见 [`commit.md`](commit.md)）
