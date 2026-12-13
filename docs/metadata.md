@@ -20,7 +20,7 @@
 | `tags` | 可选 | 搜索与筛选关键词。**全量口径、一个标签一个概念**（「消息转发」拆成「消息」「转发」），不因 README 头部只显示重点而删减 |
 | `category` | 可选 | 市场分类归属，见下节 |
 | `astrbot_version` | 可选 | PEP 440 版本范围（`>=4.16,<5`），不加 `v` 前缀。满足不了时插件被拦在加载前 |
-| `views` | 可选 | 可视化视图的宿主与动作白名单声明。**默认不用写**：`views/<name>/` 放好即自动成为独立插件页面；只有要挂到 ChatUI 消息卡片/工作台、或要开 `actions` 时才声明，详见 [`views.md`](views.md) |
+| `views` | 可选 | 可视化视图声明（`name` / `title` / `description` / `target` / `actions` / `version`）。页面靠目录约定就会被发现，但 **WebUI 里的显示名只认这里的 `title`**，不写就回落成目录名（本项目即因此声明了一条），详见 [`views.md`](views.md) |
 
 ### 本项目现值
 
@@ -37,7 +37,7 @@
 | `support_platforms` | **未生效** | 文件里当前写的是 `platform:`，加载器不读该字段，见下节注意 |
 | `category` | 未填（可选字段） | 未填的影响见「市场侧行为」：不影响浏览与安装，只是不进任何分类标签 |
 | `short_desc` | 未填（可选字段） | 不填时市场卡片回落到 `desc` |
-| `views` | 未声明 | 本项目页面在 `pages/dashboard/`，走目录约定，见下节注意 |
+| `views` | 一条：`name: dashboard`、`title: Minecraft 鹊桥互通` | 只为指定 WebUI 侧边栏的页面显示名；`name` 必须等于 `views/dashboard/` 的目录名，见下节注意 |
 
 > `tags` 口径差异（刻意保留）：上游模板的字段口径是「一个标签一个概念」，本项目按项目习惯保留复合词（`消息互联`、`群服互通`、`AI聊天`），细则见 [`readme.md`](readme.md) 的 tags 一节——不要为了对齐上游把既有标签拆散，那是检索口径变更，不是格式修整。
 
@@ -58,15 +58,22 @@
 - 换字段名时顺手复核每个 key：**只保留真正跑通过的平台**。别按 README 宣传口径或「理论上能接」填——`support_platforms` 一旦生效，市场会据此判断该插件支持哪些消息平台，填错的代价是用户装上才发现不通。
 - 这份列表与 README 里提到的平台不是同一件事：README 讲「支持哪些部署方式」，`support_platforms` 讲「实测接通过哪些适配器」。同步口径见下节「改动后要同步」。
 
-### 注意：`views` 默认不写
+### 注意：`views` 只用来钉住页面显示名
 
-- 本项目**没有**在 `metadata.yaml` 里声明 `views`。WebUI 页面位于 `pages/dashboard/`（`pages/` 是旧目录名，新版 AstrBot 仍作兼容别名；`views` 缺省时按 `pages` 列表兜底，所以不声明也能被当成独立插件页面）。
-- 因此本项目的默认路径是**什么都不写**：页面靠目录约定被发现。只在真的越出默认范围时才补 `views` 声明——
-  - 要把视图挂到 ChatUI 消息卡片 / 右侧工作台（`target: chat_message` / `chat_workbench` / `chat_workbench_with_launcher`）；
-  - 要允许视图提交交互动作（`actions` 白名单；**独立页面不要声明**，声明后加载直接报错）；
-  - 要显式指定 `title` / `description` / `version`。
-- 独立插件页面**不需要**、也**不应该**为了「看起来规范」补 `views`：多一个声明就多一处静默失效的可能（漏字段不报错）。
-- 声明形态、`views/` 与 `pages/` 的迁移规则、bridge 通信与错误兜底，见 [`views.md`](views.md)。新增/改名/删除页面目录后要**重载插件**，只改静态资源刷新即可。
+- 本项目在 `metadata.yaml` 里声明了**一条** `views`：
+
+  ```yaml
+  views:
+    - name: dashboard
+      title: Minecraft 鹊桥互通
+      description: 多服务器状态监控与互通管理面板
+  ```
+
+- **`name` 必须与页面目录名一致**（本项目 `views/dashboard/` → `name: dashboard`）。对不上就等于没声明。
+- **声明的原因只有一个**：WebUI 侧边栏条目、悬停卡片标题、插件详情页的页面标题都取「视图 `title`」，**没声明时回落成目录名**——早期没这条声明时，用户在侧边栏看到的入口叫 `dashboard`。`index.html` 的 `<title>` 只管浏览器标签页，管不到这里。
+- **版本门槛**：`views` 自 AstrBot 4.30.0 起才被读取；4.26～4.29 上静默忽略，页面照常可用、只是显示名回落成 `dashboard`。因为这是纯显示降级，`astrbot_version` 仍保持 `>=4.26.0`，不为它抬门槛。
+- 其余字段按需再补，别为了「看起来规范」堆声明：`target`（ChatUI 消息卡片 / 右侧工作台）、`actions`（**独立页面声明即加载报错**）、`version`（契约版本）。
+- 声明形态、`views/` 与 `pages/` 的迁移规则、bridge 通信与错误兜底，见 [`views.md`](views.md)。改完 `metadata.yaml` 要**重载插件**才生效（侧边栏不会自动刷新）。
 
 ## category：市场分类
 
@@ -128,5 +135,5 @@
 - [ ] 用了新版才有的字段/能力 → `astrbot_version` 已写下限
 - [ ] 没有出现官方文档里不存在的自造字段
 - [ ] 平台列表写在 `support_platforms` 而不是 `platform`（本项目现状仍是 `platform`，改的时候一并处理），且每个 key 都实测跑通过
-- [ ] 没有为独立页面补 `views` 声明；真要声明（ChatUI target / `actions`）已对照 [`views.md`](views.md) 的形态与限制
+- [ ] `views` 声明里的 `name` 与页面目录名一致（本项目 `dashboard`），`title` 是给人看的页面名而不是目录名
 - [ ] 发版一致性：`metadata.yaml` 的 `version` = CHANGELOG 新版本段号 = `git tag vX.Y.Z`，`@register` 版本号与两份 README 徽章已同步

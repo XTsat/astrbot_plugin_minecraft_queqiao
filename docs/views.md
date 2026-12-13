@@ -1,4 +1,4 @@
-# 插件可视化页面（pages/dashboard/）
+# 插件可视化页面（views/dashboard/）
 
 > 本文件是 [`../AGENTS.md`](../AGENTS.md) 的细则页：WebUI 仪表盘的目录与启用方式、bridge 通信、后端 Web API 写法、iframe 沙箱限制、样式与文案、前端持久化与自检。
 > 不在自动注入范围内，需要时用 `read` 打开。
@@ -7,25 +7,37 @@
 
 ## 什么时候做页面
 
-表单复杂、需要状态面板 / 日志终端 / 图床管理 / 图表 / 实时状态刷新时做页面（本项目 `pages/dashboard/`）；只是让用户填几个配置项，就用 `_conf_schema.json`，不要为了好看写页面。
+表单复杂、需要状态面板 / 日志终端 / 图床管理 / 图表 / 实时状态刷新时做页面（本项目 `views/dashboard/`）；只是让用户填几个配置项，就用 `_conf_schema.json`，不要为了好看写页面。
 
 本项目的仪表盘承载：多服务器状态与在线玩家、互通终端、性能监控曲线、图床条目管理、服务器条目增删改、面板偏好——都属于「几个输入框装不下」的量级。
 
 ## 目录与启用
 
-- 本项目页面目录是 **`pages/dashboard/`**，原生 HTML/CSS/JS、**零构建**（没有打包器、没有 npm 依赖、不引入第三方 UI 框架）：
+- 本项目页面目录是 **`views/dashboard/`**，原生 HTML/CSS/JS、**零构建**（没有打包器、没有 npm 依赖、不引入第三方 UI 框架）：
   - `index.html`：唯一入口，页面骨架 + 全部静态文案
   - `app.js`：仪表盘主逻辑（轮询、渲染、图床面板、功能设置面板）
   - `config-view.js`：配置管理视图（表单由 `_conf_schema.json` 驱动 + JSON 模式）
   - `style.css`：设计 token 与全部样式
   - `logo.png` / `default-server-icon.png`：页头图标与默认服务器头像
   - `index.html` 末尾用 `<script type="module" src="./app.js"></script>` 与 `./config-view.js` 加载逻辑；`<head>` 里显式引入 `<script src="/api/plugin/page/bridge-sdk.js"></script>`（见下节「bridge 何时就绪」）
-- **本项目沿用 `pages/` 目录名，不另起 `views/`**：上游 v0.3.2 的新项目默认 `views/<name>/`，`pages/` 只是兼容别名，AstrBot 对旧目录名仍能发现页面。迁移到 `views/` 是**独立的一次整目录搬迁**，不要在改页面功能时顺手新建 `views/dashboard/`——两者同时存在时**只认 `views/`**，会出现「改的那份没生效」「页面静默换成另一份」的双份维护坑。真要迁就整目录搬空，并在同一次改动里重载插件验证。
-- **默认不需要在 metadata 里声明**：`pages/dashboard/index.html` 存在即被发现为**独立插件页面**。当前 `metadata.yaml` **没有** `views:` 声明，这是正确的默认形态。
-- **只在用到默认之外的能力时才写 `views` 声明**：漏写的后果是**静默不生效**（不报错）——
+- **本项目页面目录已迁到 `views/dashboard/`**：AstrBot 的插件页面根目录只认 `views/`（首选）与 `pages/`（兼容别名），两者同时存在时**只认 `views/`**。本项目已把页面从 `pages/dashboard/` 整目录搬到 `views/dashboard/`，代码里不再引用 `pages/`；新代码一律写 `views/dashboard/`，**不要**再建 `pages/dashboard/`（同时存在会出现「改的那份没生效」「页面静默换成另一份」的双份维护坑）。迁移 / 新增 / 改名页面后要**重载插件**验证。
+- **页面被发现不需要声明**：`views/dashboard/index.html` 存在即被发现为**独立插件页面**，`views:` 不是「让页面生效」的开关。
+- **本项目声明了 `views`（只为一个原因：页面显示名）**：`metadata.yaml` 里有一条
+
+  ```yaml
+  views:
+    - name: dashboard
+      title: Minecraft 鹊桥互通
+      description: 多服务器状态监控与互通管理面板
+  ```
+
+  `name` 必须与页面目录名一致（`dashboard`），否则声明落空。
+- **为什么必须写**：AstrBot 的 WebUI 侧边栏条目名、悬停卡片标题、插件详情页的页面标题都取「视图 title」；**没声明时回落到目录名**，用户看到的入口就叫 `dashboard`（上游 `plugin_page_service.py::serialize_plugin_page` 与 `usePluginSidebarItems.ts` 均如此）。`title` / `description` 只能这样给，改 `index.html` 的 `<title>` 是**浏览器标签页**标题，不影响侧边栏。
+- **只在用到默认之外的能力时才补其余字段**：漏写的后果是**静默不生效**（不报错）——
   - 要把页面挂到 ChatUI 消息卡片或右侧工作台：`target: chat_message` / `chat_workbench` / `chat_workbench_with_launcher`（不声明就只会是独立页面，永远进不了聊天消息）；
   - 要允许页面提交交互动作：`actions: [...]` 动作白名单（**独立页面不要声明**，声明了加载直接报错）；
-  - 要显式指定默认文案或契约版本：`title` / `description` / `version`。
+  - 要显式指定契约版本：`version`。
+- **版本门槛**：`views` 声明自 AstrBot **4.30.0** 起才被读取（更早版本静默忽略，页面的显示名回落到 `dashboard`，页面本身照常可用）；本项目 `astrbot_version` 仍是 `>=4.26.0`，因为这个降级只是显示名，不影响功能。
 - 新增/删除页面目录后要**重载插件**；只改静态资源刷新页面即可。
 - 页面新增/改名/删除时，同步 README 功能板块与 CHANGELOG（规则见 [`readme.md`](readme.md) 的「何时必须更新 README」）。
 
@@ -108,7 +120,7 @@
 
 ## 自检
 
-- **页面没出现** → 检查 `pages/dashboard/index.html` 是否存在、插件是否启用、插件详情页是否刷新；是不是误建了 `views/` 目录（同时存在时只认 `views/`，改动会静默失效）。
+- **页面没出现** → 检查 `views/dashboard/index.html` 是否存在、插件是否启用、插件详情页是否刷新；是不是又建了 `pages/` 目录（同时存在时只认 `views/`，改动会静默失效）。
 - **bridge 未定义** → 是否在 `<head>` 显式引了 `/api/plugin/page/bridge-sdk.js`、是否在外部 module 脚本里读取（别在内联脚本里同步读）；控制台出现 `window.AstrBotPluginPage not found; falling back to direct HTTP mode` 说明走了回退分支。
 - **接口 404 / 401** → 后端路由是否带插件名前缀、前端 endpoint 是否多写了前缀或 `/`、是否多写了 query；401 通常是走到了 `fetch` 回退路径（沙箱内无会话/token）。
 - **偏好刷新后丢失** → `set_panel_prefs` 是否加了该字段的白名单与钳制、前端字段名是否拼错、是否被 `loadPanelPrefs` 的后端值覆盖；不要试图靠 `localStorage` 解决（沙箱下会抛 SecurityError）。

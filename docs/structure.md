@@ -18,7 +18,7 @@
 | `core/server_manager.py` | ✅ | 多服务器实例与指令执行（鹊桥优先 / RCON 兜底） |
 | `handlers/commands.py` | ✅ | 命令业务逻辑、自定义指令、多服务器选择 |
 | `services/` | ✅ | 绑定、转发、图床、渲染、翻译、日志、监控、指标、Web API 等服务 |
-| `pages/dashboard/` | ✅ | WebUI 仪表盘（原生 HTML/CSS/JS，无框架，见 [`views.md`](views.md)） |
+| `views/dashboard/` | ✅ | WebUI 仪表盘（原生 HTML/CSS/JS，无框架，见 [`views.md`](views.md)） |
 | `translations/` | ✅ | 本地翻译数据（死亡/成就/实体，随插件分发） |
 | `_conf_schema.json` | ✅ | WebUI 配置 Schema（**真实扁平结构**，见 [`config.md`](config.md)） |
 | `metadata.yaml` | ✅ | 插件元数据（字段口径见 [`metadata.md`](metadata.md)） |
@@ -39,7 +39,7 @@ astrbot_plugin_minecraft_queqiao/
 ├── core/                   # 常量 / 协议模型 / 配置模型 / 连接层（最底层，零内部依赖）
 ├── services/               # AI 会话、绑定、转发、图床、渲染、翻译、日志、监控、指标、Web API
 ├── handlers/commands.py    # 命令业务逻辑 + 自定义指令 + 多服务器选择
-├── pages/dashboard/        # WebUI 仪表盘（原生 JS/CSS，无构建）
+├── views/dashboard/        # WebUI 仪表盘（原生 JS/CSS，无构建）
 ├── translations/           # 本地翻译数据
 └── tests_offline.py        # 离线逻辑自检（桩替代 astrbot/websockets）
 ```

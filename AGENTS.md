@@ -7,7 +7,7 @@
 > **来源**：本文件是 [agent-templates](https://github.com/XTsat/agent-templates) 的 `templates/astrbot-plugin/AGENTS.md` 副本，最新版见该仓库 `main` 分支；已回填本项目的插件名、命令前缀、目录结构与特有约定。
 > 用户说「更新 AGENTS」时：拉取来源模板最新版 → 跑上游 `tools/sync-check.sh <本项目路径>` 拿缺失清单（版本号一致 ≠ 正文齐全，核对同目录 `check-anchors.txt`）→ 与本地逐节比对（**含 `docs/` 各细则页**）→ 合并（保留本项目已回填的插件名、命令前缀、目录结构与项目特有约定）→ 展示 diff 与改动清单，等用户确认后落盘，并把头部「模板版本」改为合并到的版本。**`docs/` 必须整个带走**——缺页 = 那一类规则静默失效。**禁止整文件覆盖**。
 >
-> 与模板的已回填差异：采用分层多文件架构（`core/` + `services/` + `handlers/`，非单文件）；日志使用二级前缀 `[{PLUGIN_NAME}][{server_name}]`；WebUI 页面在 `pages/dashboard/`（原生 JS，未迁 `views/`）；Python 3.12+（AstrBot ≥ 4.26.0）；维护双 README（中文为权威源）；README 头部保留版本徽章；另含模板未覆盖的项目专题页 [`docs/queqiao.md`](docs/queqiao.md)——鹊桥协议与连接层、指令通道超时语义、AI 触发与三前缀、游戏内 AI 会话；并已同步上游新增的 [`docs/llm.md`](docs/llm.md)（模型调用）与 [`docs/llm-tools.md`](docs/llm-tools.md)（LLM 工具）。
+> 与模板的已回填差异：采用分层多文件架构（`core/` + `services/` + `handlers/`，非单文件）；日志使用二级前缀 `[{PLUGIN_NAME}][{server_name}]`；WebUI 页面在 `views/dashboard/`（原生 JS）；Python 3.12+（AstrBot ≥ 4.26.0）；维护双 README（中文为权威源）；README 头部保留版本徽章；另含模板未覆盖的项目专题页 [`docs/queqiao.md`](docs/queqiao.md)——鹊桥协议与连接层、指令通道超时语义、AI 触发与三前缀、游戏内 AI 会话；并已同步上游新增的 [`docs/llm.md`](docs/llm.md)（模型调用）与 [`docs/llm-tools.md`](docs/llm-tools.md)（LLM 工具）。
 
 ---
 
@@ -77,7 +77,7 @@ Python **3.12+**（AstrBot ≥ 4.26.0 的运行要求），现代联合类型写
 | 写 / 改 `README.md` / `README_en.md`（写作视角、表头与四大板块、双语） | [`docs/readme.md`](docs/readme.md) |
 | 写 / 改 `metadata.yaml`（`category` 分类等） | [`docs/metadata.md`](docs/metadata.md) |
 | 写 / 改 `_conf_schema.json`（字段、分组折叠） | [`docs/config.md`](docs/config.md) |
-| 写 / 改 `pages/dashboard/`（bridge、沙箱、持久化、配色） | [`docs/views.md`](docs/views.md) |
+| 写 / 改 `views/dashboard/`（bridge、沙箱、持久化、配色） | [`docs/views.md`](docs/views.md) |
 | 写代码（命名、日志、并发、指令、配置读取）、生图与中文字体 | [`docs/code.md`](docs/code.md) |
 | 调用大模型 / Provider（取模型、text_chat、流式、多模态、失败语义） | [`docs/llm.md`](docs/llm.md) |
 | 让模型调用插件功能（`@filter.llm_tool`、工具描述、权限、命名冲突） | [`docs/llm-tools.md`](docs/llm-tools.md) |

@@ -20,3 +20,8 @@ support_platforms:
   - telegram
   - discord
 astrbot_version: ">=4.26.0"
+# WebUI 侧边栏 / 插件详情页显示的页面名取自这里（不声明时回落到目录名 dashboard）
+views:
+  - name: dashboard
+    title: Minecraft 鹊桥互通
+    description: 多服务器状态监控与互通管理面板

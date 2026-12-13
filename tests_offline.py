@@ -1686,10 +1686,10 @@ assert _tpls28["imgbb"]["items"]["token"]["default"] == ""
 # 已移除的模板不得再出现在前端兜底清单里：前端有 app.js 的键数组与
 # index.html 的静态下拉两处兜底，模板接口拉取失败时都靠它们渲染
 _js28 = (_pathlib.Path(__file__).resolve().parent
-         / "pages" / "dashboard" / "app.js").read_text(encoding="utf-8")
+         / "views" / "dashboard" / "app.js").read_text(encoding="utf-8")
 _jskeys28 = _js28.split("imageBedTemplateKeys = [")[1].split("];")[0]
 _html28 = (_pathlib.Path(__file__).resolve().parent
-           / "pages" / "dashboard" / "index.html").read_text(encoding="utf-8")
+           / "views" / "dashboard" / "index.html").read_text(encoding="utf-8")
 for _dead28 in ("picui", "catbox", "litterbox", "imgloc",
                 "xinyew", "xunjinlu"):
     assert _dead28 not in _jskeys28, \
@@ -5665,7 +5665,7 @@ assert _PP44(_mdir44).get("settings_collapsed") is True
 _wa44.request.json = _orig_json44
 
 # 前端静态守卫：监控/总设置弹窗不再持有已迁出的控件，设置面板与前端方法必须存在
-_web44 = _pl44.Path(__file__).resolve().parent / "pages" / "dashboard"
+_web44 = _pl44.Path(__file__).resolve().parent / "views" / "dashboard"
 _html44 = (_web44 / "index.html").read_text(encoding="utf-8")
 _js44 = (_web44 / "app.js").read_text(encoding="utf-8")
 _css44 = (_web44 / "style.css").read_text(encoding="utf-8")
@@ -6218,7 +6218,7 @@ assert len(_p29y.image_bed.uploaders) == 2, "关闭的条目不计入"
 
 # (l) 前端静态守卫：图床标签必须挂在 #server-tabs 之外（每轮 innerHTML 重建
 # 不清空它）；面板/表单关键控件与前端方法必须存在
-_web29 = _pl29.Path(__file__).resolve().parent / "pages" / "dashboard"
+_web29 = _pl29.Path(__file__).resolve().parent / "views" / "dashboard"
 _html29 = (_web29 / "index.html").read_text(encoding="utf-8")
 _js29 = (_web29 / "app.js").read_text(encoding="utf-8")
 _css29 = (_web29 / "style.css").read_text(encoding="utf-8")
@@ -7490,7 +7490,7 @@ assert _one52["results"][0]["name"] == "转webp"
 assert _one52["results"][0]["level"] == "warn"
 
 # (f) 前端三色渲染：状态文案/CSS 类/汇总计数必须齐活
-_dash52 = _pl52.Path(__file__).with_name("pages") / "dashboard"
+_dash52 = _pl52.Path(__file__).with_name("views") / "dashboard"
 _js52 = (_dash52 / "app.js").read_text(encoding="utf-8")
 _css52 = (_dash52 / "style.css").read_text(encoding="utf-8")
 _html52 = (_dash52 / "index.html").read_text(encoding="utf-8")
@@ -8054,7 +8054,7 @@ assert _ai_items60["reset_command"]["default"] == "reset"
 # 两个入口分开配置，不再是一个列表 / 勾选框
 assert "reset_commands" not in _ai_items60, "旧的列表式配置应已删除"
 # 面板「功能设置」不提供这两个字段（保持精简），只在配置页编辑
-_dash60 = pathlib.Path(__file__).with_name("pages").joinpath("dashboard").joinpath("index.html")
+_dash60 = pathlib.Path(__file__).with_name("views").joinpath("dashboard").joinpath("index.html")
 _dash60_html = _dash60.read_text(encoding="utf-8")
 for _stale60 in ("st-ai-reset-commands", "st-ai-new-command", "st-ai-reset-command"):
     assert _stale60 not in _dash60_html, f"面板不应出现 {_stale60}"

@@ -32,7 +32,7 @@
 
 - [ ] **改了连接层**（`core/queqiao_client.py`、`server_manager.py`）→ 已考虑反向模式下同端口多服务器共享一个 WS Server（`SharedReverseServer`，按 `x-self-name` 路由）；`call_api()` 发送前已登记 waiter，`echo` 关联时序未被破坏；断开时 `_fail_pending()`；「超时 ≠ 失败」，超时不得换通道重发（细则见 [`queqiao.md`](queqiao.md)）
 - [ ] **改了事件编排 / AI 触发** → 游戏内一条消息只命中一条路径（AI 前缀优先且命中即 return），指令事件不进 AI 分支；前缀匹配走 `prefix_matches()` / `strip_prefix()` 而非 `str.startswith`；总开关优先于前缀（细则见 [`queqiao.md`](queqiao.md)）
-- [ ] **改了面板**（`pages/dashboard/`）→ 需要跨刷新保持的状态走后端落盘（`panel_prefs.json` + `/panel/prefs`），未依赖沙箱 iframe 里的 `localStorage`；接口契约前后端同改（细则见 [`views.md`](views.md)）
+- [ ] **改了面板**（`views/dashboard/`）→ 需要跨刷新保持的状态走后端落盘（`panel_prefs.json` + `/panel/prefs`），未依赖沙箱 iframe 里的 `localStorage`；接口契约前后端同改（细则见 [`views.md`](views.md)）
 - [ ] **改了生图 / 图片渲染** → 中文字体随插件带（不假定系统里有），缺字体时图仍能出、日志能定位是字体问题；字体许可证与来源已随包并写进 README（细则见 [`code.md`](code.md) 的「生图与中文字体」）
 - [ ] **改了 `_conf_schema.json`** → 保持扁平结构、无自造外壳；分组与折叠自洽；面板可改字段已进 `SOFT_CONFIG_KEYS` 与 `apply_soft_config`（细则见 [`config.md`](config.md)）
 - [ ] **改了 `metadata.yaml`** → 必填四项非空且 `name` 与目录名一致、`repo` 合规、`category` 是推荐分类 ID（单值，不与 `tags` 混用）、`tags` 全量、平台列表格式正确且写在 `support_platforms`（本项目现状仍是 `platform`，改时一并处理）；`astrbot_version` 只在能明确最低支持版本、或用了新版才有的能力时才写（细则见 [`metadata.md`](metadata.md)）

@@ -114,7 +114,7 @@ CONNECT_NOTIFY_MIN_DOWNTIME = 30.0
 # ---- 免打扰（安静时段）----
 
 # 可被免打扰静音的消息类型：key 入库/入配置，label 供前端与文档使用。
-# 顺序即前端多选框顺序；新增项目时同步 pages/dashboard/index.html 的多选框
+# 顺序即前端多选框顺序；新增项目时同步 views/dashboard/index.html 的多选框
 QUIET_ITEM_CHAT = "chat"
 QUIET_ITEM_JOIN_LEAVE = "join_leave"
 QUIET_ITEM_DEATH = "death"

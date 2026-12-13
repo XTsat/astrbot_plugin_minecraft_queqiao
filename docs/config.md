@@ -277,7 +277,7 @@
 
 ## 面板「保存即生效」路径
 
-路由集中在 `services/web_api.py::WebApiController.register_routes()`，改字段时必须同时看前端（`pages/dashboard/`）与这里的落盘分支：
+路由集中在 `services/web_api.py::WebApiController.register_routes()`，改字段时必须同时看前端（`views/dashboard/`）与这里的落盘分支：
 
 | 路由 | 用途 |
 |---|---|
